@@ -1,1525 +1,1162 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nursing CV Builder</title>
-  
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-    /* Disable manual tab clicking */
-.tab-btn {
-  pointer-events: none;
-  opacity: 0.7;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nursing CV Maker – Professional CV & Cover Letter Builder</title>
+<meta name="description" content="Free nursing CV maker: build a professional nursing resume with live preview, 4 templates, nursing registration, clinical postings, certifications, cover letter and PDF download. Your data stays in your browser.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M27 14h10v13h13v10H37v13H27V37H14V27h13z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ============ APP SHELL ============ */
+:root{
+  --ui-bg:#f1f5f4; --ui-panel:#ffffff; --ui-line:#e2e8f0; --ui-text:#0f172a; --ui-muted:#64748b;
+  --ui-brand:#0f766e; --ui-brand-2:#115e59; --ui-soft:#ecfdf5; --ui-danger:#dc2626;
+  --hdr:58px;
 }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--ui-bg);color:var(--ui-text);font-size:14px;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
 
-.tab-btn.active {
-  opacity: 1;
-}
-    body {
-      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-      min-height: 100vh;
-      padding: 20px;
-      color: #333;
-    }
-    
-    /* Main container */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    
-    /* Header */
-    .header {
-      text-align: center;
-      margin-bottom: 30px;
-      padding: 20px;
-      background: white;
-      border-radius: 10px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    }
-    
-    .header h1 {
-      color: #2c3e50;
-      font-size: 2.5rem;
-      margin-bottom: 10px;
-    }
-    
-    .header p {
-      color: #7f8c8d;
-      font-size: 1.1rem;
-    }
-    
-    /* CV Builder Form (Initial View) */
-    #cvBuilder {
-      background: white;
-      border-radius: 10px;
-      padding: 30px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-      margin-bottom: 30px;
-    }
-    
-    /* Tab Navigation */
-    .tab-navigation {
-      display: flex;
-      border-bottom: 2px solid #eee;
-      margin-bottom: 25px;
-      flex-wrap: wrap;
-    }
-    
-    .tab-btn {
-      padding: 12px 24px;
-      background: none;
-      border: none;
-      border-bottom: 3px solid transparent;
-      font-size: 16px;
-      font-weight: 600;
-      color: #7f8c8d;
-      cursor: pointer;
-      transition: all 0.3s;
-      flex: 1;
-      text-align: center;
-      min-width: 140px;
-    }
-    
-    .tab-btn:hover { 
-      color: #3498db; 
-    }
-    
-    .tab-btn.active { 
-      color: #2c3e50; 
-      border-bottom-color: #3498db; 
-    }
-    
-    .tab-content { 
-      display: none; 
-    }
-    
-    .tab-content.active { 
-      display: block; 
-    }
-    
-    /* Form Styles */
-    .form-group {
-      margin-bottom: 20px;
-    }
-    
-    .form-group label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: #2c3e50;
-    }
-    
-    .form-control {
-      width: 100%;
-      padding: 12px 15px;
-      border: 1px solid #ddd;
-      border-radius: 6px;
-      font-size: 16px;
-      transition: border 0.3s;
-    }
-    
-    .form-control:focus {
-      outline: none;
-      border-color: #3498db;
-      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
-    }
-    
-    textarea.form-control {
-      min-height: 100px;
-      resize: vertical;
-    }
-    
-    .form-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 15px;
-      margin-bottom: 15px;
-    }
-    
-    /* Photo Upload */
-    .photo-upload-container {
-      border: 2px dashed #3498db;
-      border-radius: 8px;
-      padding: 20px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.3s;
-      margin-bottom: 20px;
-    }
-    
-    .photo-upload-container:hover {
-      background: #f8f9fa;
-      border-color: #2980b9;
-    }
-    
-    .photo-preview {
-      width: 150px;
-      height: 180px;
-      margin: 10px auto;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f8f9fa;
-    }
-    
-    .photo-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-    
-    /* Entry Management */
-    .entry-container {
-      border: 1px solid #eee;
-      border-radius: 8px;
-      padding: 15px;
-      margin-bottom: 15px;
-      background: #f9f9f9;
-    }
-    
-    .entry-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 15px;
-    }
-    
-    .entry-header h4 {
-      color: #2c3e50;
-      font-size: 16px;
-    }
-    
-    /* Buttons */
-    .button-group {
-      display: flex;
-      gap: 15px;
-      margin-top: 30px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    
-    .btn {
-      padding: 14px 28px;
-      font-size: 16px;
-      font-weight: 600;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.3s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    
-    .btn-primary { 
-      background: #3498db; 
-      color: white; 
-    }
-    
-    .btn-primary:hover { 
-      background: #2980b9; 
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
-    }
-    
-    .btn-success { 
-      background: #27ae60; 
-      color: white; 
-    }
-    
-    .btn-success:hover { 
-      background: #219653; 
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
-    }
-    
-    .btn-secondary { 
-      background: #7f8c8d; 
-      color: white; 
-    }
-    
-    .btn-secondary:hover { 
-      background: #6c7b7d; 
-      transform: translateY(-2px);
-    }
-    
-    .btn-warning { 
-      background: #f39c12; 
-      color: white; 
-    }
-    
-    .btn-warning:hover { 
-      background: #d68910; 
-      transform: translateY(-2px);
-    }
-    
-    .btn-danger { 
-      background: #e74c3c; 
-      color: white; 
-    }
-    
-    .btn-danger:hover { 
-      background: #c0392b; 
-      transform: translateY(-2px);
-    }
-    
-    .btn-small {
-      padding: 6px 12px;
-      font-size: 14px;
-    }
-    
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      background: #2c3e50;
-      color: white;
-      padding: 15px 25px;
-      border-radius: 6px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      transform: translateX(150%);
-      transition: transform 0.4s ease;
-      z-index: 1000;
-    }
-    
-    .toast.show {
-      transform: translateX(0);
-    }
-    
-    .toast.success { background: #27ae60; }
-    .toast.error { background: #e74c3c; }
-    .toast.info { background: #3498db; }
-    
-    /* CV Preview Page Styles */
-    .preview-container {
-      display: none;
-    }
-    .force-desktop .a4-container {
-  width: 210mm !important;
-  padding: 25mm 20mm !important;
-  box-shadow: none !important;
-}
+.topbar{position:sticky;top:0;z-index:50;height:var(--hdr);display:flex;align-items:center;gap:12px;padding:0 16px;background:#fff;border-bottom:1px solid var(--ui-line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--ui-brand);display:grid;place-items:center;color:#fff;font-size:15px}
+.brand small{display:block;font-weight:500;font-size:11px;color:var(--ui-muted);letter-spacing:0}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.save-state{font-size:12px;color:var(--ui-muted);margin-right:6px;white-space:nowrap}
+.save-state i{color:#16a34a}
 
-.force-desktop .photo-container {
-  position: absolute !important;
-  top: 25mm !important;
-  right: 20mm !important;
-}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 13px;border-radius:9px;border:1px solid var(--ui-line);background:#fff;color:var(--ui-text);font-weight:600;font-size:13px;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:#cbd5e1;background:#f8fafc}
+.btn-primary{background:var(--ui-brand);border-color:var(--ui-brand);color:#fff}
+.btn-primary:hover{background:var(--ui-brand-2);border-color:var(--ui-brand-2)}
+.btn-ghost{border-color:transparent;background:transparent}
+.btn-sm{height:30px;padding:0 10px;font-size:12px;border-radius:8px}
+.btn-icon{width:30px;padding:0}
+.btn-danger{color:var(--ui-danger)}
+.btn-danger:hover{background:#fef2f2;border-color:#fecaca}
+.dd{position:relative}
+.dd-menu{position:absolute;right:0;top:42px;min-width:220px;background:#fff;border:1px solid var(--ui-line);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.12);padding:6px;display:none;z-index:60}
+.dd.open .dd-menu{display:block}
+.dd-menu button{display:flex;width:100%;align-items:center;gap:10px;padding:9px 10px;border:0;background:none;border-radius:8px;text-align:left;font-size:13px}
+.dd-menu button:hover{background:#f1f5f9}
+.dd-menu button i{width:16px;color:var(--ui-muted)}
+.dd-menu hr{border:0;border-top:1px solid var(--ui-line);margin:5px 4px}
 
-.force-desktop .contact-info {
-  flex-direction: row !important;
-  gap: 40px !important;
-}
+.layout{display:grid;grid-template-columns:minmax(380px,500px) 1fr;height:calc(100vh - var(--hdr))}
+.editor{background:var(--ui-panel);border-right:1px solid var(--ui-line);display:flex;flex-direction:column;min-height:0}
+.ed-tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--ui-line)}
+.ed-tab{flex:1;border:0;background:none;padding:10px 6px 11px;font-weight:600;font-size:13px;color:var(--ui-muted);border-bottom:2px solid transparent;display:flex;gap:6px;align-items:center;justify-content:center}
+.ed-tab.active{color:var(--ui-brand);border-bottom-color:var(--ui-brand)}
+.ed-body{flex:1;overflow:auto;padding:14px 14px 80px}
+.ed-pane{display:none}
+.ed-pane.active{display:block}
 
-    
-    .preview-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 30px;
-      padding-bottom: 20px;
-      border-bottom: 2px solid #eee;
-    }
-    
-    /* A4 Page Container */
-    .a4-container {
-      width: 210mm;
-      min-height: 297mm;
-      margin: 0 auto;
-      background: white;
-      padding: 25mm 20mm;
-      box-shadow: 0 0 20px rgba(0,0,0,0.1);
-      position: relative;
-    }
-    
-    /* CV Preview Styles */
-    .header-section {
-      text-align: center;
-      margin-bottom: 30px;
-      padding-bottom: 15px;
-      border-bottom: 2px solid #000;
-    }
-    
-    .name {
-      font-size: 28px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      font-family: 'Times New Roman', serif;
-    }
-    
-    .designation {
-      font-size: 18px;
-      margin-bottom: 15px;
-      color: #000;
-      font-family: 'Times New Roman', serif;
-    }
-    
-    .address {
-      font-size: 16px;
-      line-height: 1.6;
-      margin-bottom: 10px;
-      text-align: center;
-      font-family: 'Times New Roman', serif;
-    }
-    
-    .contact-info {
-      display: flex;
-      justify-content: center;
-      gap: 40px;
-      font-size: 16px;
-      margin-top: 10px;
-      font-family: 'Times New Roman', serif;
-    }
-    
-    .photo-container {
-      position: absolute;
-      top: 25mm;
-      right: 20mm;
-      width: 120px;
-      height: 150px;
-      border: 1px solid #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f0f0f0;
-      overflow: hidden;
-    }
-    
-    .photo-placeholder {
-      color: #666;
-      font-size: 12px;
-      text-align: center;
-      padding: 10px;
-    }
-    
-    #previewPhoto {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-    
-    .section-title {
-      font-size: 20px;
-      font-weight: bold;
-      margin: 20px 0 12px 0;
-      padding-bottom: 5px;
-      border-bottom: 1px solid #000;
-      text-transform: uppercase;
-      font-family: 'Times New Roman', serif;
-    }
-    
-    .section-content {
-      font-size: 16px;
-      line-height: 1.6;
-      margin-left: 0;
-      font-family: 'Times New Roman', serif;
-    }
-    
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 15px 0;
-      font-size: 16px;
-      font-family: 'Times New Roman', serif;
-    }
-    
-    table, th, td {
-      border: 1px solid #000;
-    }
-    
-    td {
-      padding: 10px 12px;
-      vertical-align: top;
-    }
-    
-    .skills-table td {
-      width: 50%;
-      padding: 10px 15px;
-      vertical-align: top;
-    }
-    
-    .declaration {
-      margin-top: 30px;
-      font-size: 16px;
-      line-height: 1.6;
-      font-family: 'Times New Roman', serif;
-    }
-    
-    .declaration-title {
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-    
-    /* Print Styles */
-    @media print {
-      .preview-header,
-      .toast {
-        display: none !important;
-      }
-      
-      body {
-        background: white;
-        padding: 0;
-        margin: 0;
-      }
-      
-      .a4-container {
-        box-shadow: none;
-        padding: 25mm 20mm;
-        margin: 0 auto;
-        page-break-inside: avoid;
-        page-break-after: always;
-      }
-      
-      .page-break {
-        display: block;
-        height: 0;
-        overflow: hidden;
-      }
-      
-      table { page-break-inside: avoid; }
-      .section-title { page-break-after: avoid; }
-      .section-content { page-break-before: avoid; }
-    }
-    
-    /* Responsive */
-    @media (max-width: 768px) {
-      .tab-btn {
-        min-width: 120px;
-        padding: 10px 15px;
-        font-size: 14px;
-      }
-      
-      .header h1 {
-        font-size: 2rem;
-      }
-      
-      .a4-container {
-        padding: 15px;
-        width: 100%;
-        box-shadow: none;
-      }
-      
-      .photo-container {
-        position: relative;
-        top: 0;
-        right: 0;
-        margin: 15px auto;
-        width: 100px;
-        height: 125px;
-      }
-      
-      .contact-info {
-        flex-direction: column;
-        gap: 8px;
-      }
-      
-      .form-row {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-  
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+.meter{background:var(--ui-soft);border:1px solid #a7f3d0;border-radius:12px;padding:11px 13px;margin-bottom:12px}
+.meter-top{display:flex;justify-content:space-between;font-weight:700;font-size:12.5px;color:#065f46}
+.meter-bar{height:7px;background:#d1fae5;border-radius:9px;margin:7px 0 6px;overflow:hidden}
+.meter-bar span{display:block;height:100%;background:linear-gradient(90deg,#14b8a6,#0f766e);border-radius:9px;transition:width .4s}
+.meter-tip{font-size:12px;color:#047857}
+
+details.acc{border:1px solid var(--ui-line);border-radius:12px;margin-bottom:10px;background:#fff;overflow:hidden}
+details.acc>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;font-weight:700;font-size:13.5px;user-select:none}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary .ic{width:28px;height:28px;border-radius:8px;background:#f0fdfa;color:var(--ui-brand);display:grid;place-items:center;font-size:12.5px;flex:none}
+details.acc>summary .cnt{margin-left:auto;font-size:11px;font-weight:600;color:var(--ui-muted);background:#f1f5f9;border-radius:20px;padding:2px 8px}
+details.acc>summary .chev{color:#94a3b8;font-size:11px;transition:.2s}
+details.acc[open]>summary .chev{transform:rotate(180deg)}
+details.acc[open]>summary{border-bottom:1px solid var(--ui-line)}
+.acc-body{padding:14px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.fld{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;min-width:0}
+.fld>span{font-size:11.5px;font-weight:600;color:#475569}
+.fld input,.fld textarea,.fld select{width:100%;border:1px solid #d7dee7;border-radius:9px;padding:9px 11px;font-size:13.5px;background:#fff;outline:none;transition:.15s}
+.fld textarea{min-height:84px;resize:vertical;line-height:1.5}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--ui-brand);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+.hint{font-size:11.5px;color:var(--ui-muted);margin:-4px 0 10px}
+.chk{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;margin-bottom:10px}
+
+.photo-row{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.photo-box{width:76px;height:95px;border-radius:10px;border:1.5px dashed #94a3b8;display:grid;place-items:center;overflow:hidden;background:#f8fafc;color:#94a3b8;font-size:24px;flex:none;cursor:pointer}
+.photo-box img{width:100%;height:100%;object-fit:cover}
+.photo-actions{display:flex;flex-direction:column;gap:6px}
+
+.card{border:1px solid var(--ui-line);border-radius:11px;padding:11px 11px 2px;margin-bottom:10px;background:#fbfcfd}
+.card-h{display:flex;align-items:center;gap:6px;margin-bottom:9px}
+.card-h b{font-size:12.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-h .btn-icon{height:26px;width:26px;font-size:11px;border-radius:7px}
+.add-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.empty-note{font-size:12.5px;color:var(--ui-muted);padding:8px 2px 12px}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#f0fdfa;border:1px solid #99f6e4;color:#115e59;border-radius:20px;padding:4px 6px 4px 11px;font-size:12.5px;font-weight:500}
+.chip button{border:0;background:none;color:#0f766e;width:18px;height:18px;border-radius:50%;font-size:10px}
+.chip button:hover{background:#ccfbf1}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.sugg button{border:1px dashed #cbd5e1;background:#fff;border-radius:20px;padding:4px 10px;font-size:12px;color:#475569}
+.sugg button:hover{border-color:var(--ui-brand);color:var(--ui-brand);background:#f0fdfa}
+.sugg button.used{opacity:.35;pointer-events:none}
+.sub-h{font-size:12px;font-weight:700;color:#334155;margin:6px 0 7px;text-transform:uppercase;letter-spacing:.04em}
+
+.tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.tpl-card{border:2px solid var(--ui-line);border-radius:12px;padding:8px;background:#fff;text-align:left}
+.tpl-card.active{border-color:var(--ui-brand);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+.tpl-card b{display:block;font-size:12.5px;margin-top:7px}
+.tpl-card small{color:var(--ui-muted);font-size:11px}
+.tpl-thumb{height:96px;border-radius:7px;background:#f8fafc;border:1px solid var(--ui-line);position:relative;overflow:hidden}
+.tpl-thumb i{position:absolute;display:block;background:#cbd5e1;border-radius:2px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--ui-line)}
+.sw.active{box-shadow:0 0 0 2px var(--ui-text)}
+.sw-custom{position:relative;overflow:hidden;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}
+.sw-custom input{position:absolute;inset:-6px;opacity:0;cursor:pointer}
+.seg{display:flex;background:#f1f5f9;border-radius:10px;padding:3px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;border-radius:8px;padding:7px 4px;font-size:12.5px;font-weight:600;color:#475569}
+.seg button.active{background:#fff;color:var(--ui-text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.label-h{font-size:12px;font-weight:700;color:#334155;margin-bottom:8px}
+
+.sec-row{display:flex;align-items:center;gap:8px;border:1px solid var(--ui-line);border-radius:10px;padding:6px 8px;margin-bottom:7px;background:#fff}
+.sec-row.off{opacity:.5;background:#f8fafc}
+.sec-row input[type=text]{flex:1;min-width:0;border:1px solid transparent;border-radius:7px;padding:6px 8px;font-size:13px;font-weight:600;background:transparent}
+.sec-row input[type=text]:hover{border-color:var(--ui-line)}
+.sec-row input[type=text]:focus{border-color:var(--ui-brand);outline:none;background:#fff}
+.sec-row .btn-icon{height:28px;width:28px;font-size:11px}
+.toggle{position:relative;width:34px;height:20px;flex:none}
+.toggle input{opacity:0;width:0;height:0}
+.toggle span{position:absolute;inset:0;background:#cbd5e1;border-radius:20px;transition:.2s;cursor:pointer}
+.toggle span:before{content:"";position:absolute;width:14px;height:14px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.toggle input:checked+span{background:var(--ui-brand)}
+.toggle input:checked+span:before{transform:translateX(14px)}
+
+.preview{display:flex;flex-direction:column;min-height:0;min-width:0;background:#dfe5e3}
+.pv-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#eef2f1;border-bottom:1px solid #d5ddda}
+.pv-bar .seg{margin:0;background:#dde4e1}
+.pv-bar .seg button{padding:6px 14px;white-space:nowrap}
+.pv-info{font-size:12px;color:var(--ui-muted);margin-left:auto}
+.pv-scroll{flex:1;overflow:auto;padding:24px 20px 60px}
+.pv-stage{margin:0 auto;position:relative}
+.pv-scale{transform-origin:top left;position:absolute;top:0;left:0}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:#0f172a;color:#fff;padding:11px 18px;border-radius:11px;font-size:13px;font-weight:500;display:flex;gap:9px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .3s;z-index:100;max-width:92vw}
+.toast.show{transform:translate(-50%,0)}
+.toast.success i{color:#4ade80}.toast.error i{color:#f87171}.toast.info i{color:#60a5fa}
+
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;place-items:center;z-index:90}
+.overlay.show{display:grid}
+.spinner{background:#fff;border-radius:14px;padding:22px 26px;display:flex;gap:14px;align-items:center;font-weight:600}
+.spinner i{font-size:20px;color:var(--ui-brand)}
+
+.mobile-switch{display:none}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;height:auto}
+  .editor{border-right:0;min-height:calc(100vh - var(--hdr) - 56px)}
+  .ed-body{overflow:visible}
+  .preview{min-height:calc(100vh - var(--hdr) - 56px)}
+  body[data-mview="edit"] .preview{display:none}
+  body[data-mview="preview"] .editor{display:none}
+  .mobile-switch{display:flex;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;background:#0f172a;border-radius:30px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .mobile-switch button{border:0;background:none;color:#cbd5e1;padding:9px 18px;border-radius:24px;font-weight:600;font-size:13px}
+  .mobile-switch button.active{background:#fff;color:#0f172a}
+  .hide-sm{display:none!important}
+  .brand small{display:none}
+  .pv-scroll{padding:14px 10px 90px}
+  .toast{bottom:76px}
+}
+@media (max-width:480px){.grid2,.grid3{grid-template-columns:1fr}.top-actions .btn span{display:none}}
+
+/* ============ CV SHEET (shared) ============ */
+.sheet{
+  --accent:#0f766e; --ff:"Times New Roman",Times,serif; --fs:10.5pt;
+  width:210mm;min-height:297mm;background:#fff;color:#111;position:relative;
+  font-family:var(--ff);font-size:var(--fs);line-height:1.45;box-shadow:0 2px 18px rgba(0,0,0,.14);
+  overflow:hidden;word-wrap:break-word;-webkit-print-color-adjust:exact;print-color-adjust:exact
+}
+.sheet *{box-sizing:border-box}
+.sheet p{margin:0 0 .35em}
+.sheet ul{margin:.15em 0 .2em 1.15em;padding:0}
+.sheet li{margin:0 0 .12em}
+.sheet table{width:100%;border-collapse:collapse}
+.pg-guide{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed #ef4444;z-index:5;pointer-events:none}
+.pg-guide span{position:absolute;right:6px;top:-18px;font:600 10px Inter,sans-serif;color:#ef4444;background:#fff;padding:1px 6px;border-radius:4px}
+.sec{margin-top:4.2mm}
+.sec-h{font-weight:700;color:var(--accent);margin:0 0 2mm}
+.it{display:grid;grid-template-columns:1fr auto;grid-template-areas:"main date";column-gap:4mm;margin-bottom:2.6mm}
+.it-main{grid-area:main;min-width:0}
+.it-date{grid-area:date;text-align:right;white-space:nowrap;font-size:.92em;color:#444}
+.it-title{font-weight:700}
+.it-sub{color:#333;font-style:italic}
+.it-extra{font-size:.95em}
+.it-body{margin-top:.6mm}
+.para{white-space:normal}
+.decl-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:6mm}
+.sign{text-align:center;min-width:52mm}
+.sign .line{border-top:1px solid #333;margin-bottom:1mm;padding-top:1mm}
+.muted-ph{color:#9ca3af;font-style:italic}
+.photo{width:30mm;height:37.5mm;border:1px solid #333;overflow:hidden;background:#f3f4f6;flex:none}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.sheet[data-shape="rounded"] .photo{border-radius:3mm}
+.sheet[data-shape="circle"] .photo{border-radius:50%;width:33mm;height:33mm}
+
+/* --- Classic (Indian formal) --- */
+.tpl-classic{padding:16mm 17mm 16mm}
+.tpl-classic .hd{display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:start;border-bottom:2px solid #111;padding-bottom:4mm}
+.tpl-classic .hd.nophoto{grid-template-columns:1fr}
+.tpl-classic .hd-txt{text-align:center}
+.tpl-classic .nm{font-size:2.15em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.15}
+.tpl-classic .ttl{font-size:1.2em;margin-top:1mm;color:var(--accent);font-weight:600}
+.tpl-classic .adr{margin-top:2mm}
+.tpl-classic .ct{margin-top:1.5mm;display:flex;justify-content:center;flex-wrap:wrap;gap:1mm 6mm}
+.tpl-classic .sec-h{text-transform:uppercase;font-size:1.13em;letter-spacing:.04em;border-bottom:1px solid #111;padding-bottom:1mm;color:#111}
+.tpl-classic .sec-h:before{content:"";display:inline-block;width:2.2mm;height:2.2mm;background:var(--accent);margin-right:2.2mm;vertical-align:middle;position:relative;top:-.3mm}
+.tpl-classic table.tb td,.tpl-classic table.tb th{border:1px solid #333;padding:1.5mm 2.4mm;vertical-align:top;text-align:left}
+.tpl-classic table.tb th{background:#f3f4f6;font-weight:700}
+.tpl-classic table.kv td{border:1px solid #333;padding:1.4mm 2.4mm}
+.tpl-classic table.kv td:first-child{width:38%;font-weight:600;background:#fafafa}
+.tpl-classic .sk2{display:grid;grid-template-columns:1fr 1fr;border:1px solid #333}
+.tpl-classic .sk2>div{padding:2mm 3mm}
+.tpl-classic .sk2>div+div{border-left:1px solid #333}
+
+/* --- Modern (sidebar) --- */
+.tpl-modern{display:grid;grid-template-columns:68mm 1fr;padding:0;background:linear-gradient(90deg,var(--accent) 68mm,#fff 68mm)}
+.tpl-modern .side{background:var(--accent);color:#fff;padding:14mm 7mm 12mm;min-height:297mm}
+.tpl-modern .side .photo{margin:0 auto 6mm;border:2.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.15)}
+.tpl-modern .side .sec-h{color:#fff;text-transform:uppercase;font-size:.95em;letter-spacing:.12em;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:1.2mm}
+.tpl-modern .side .sec{margin-top:6mm}
+.tpl-modern .side .ci{display:flex;gap:2.5mm;margin-bottom:2mm;font-size:.93em;align-items:flex-start}
+.tpl-modern .side .ci i{width:4mm;margin-top:.8mm;opacity:.9;font-size:.9em}
+.tpl-modern .side .kv-s{margin-bottom:2mm;font-size:.93em}
+.tpl-modern .side .kv-s b{display:block;font-size:.82em;text-transform:uppercase;letter-spacing:.06em;opacity:.75;font-weight:600}
+.tpl-modern .side ul{margin-left:1em}
+.tpl-modern .side .it-date,.tpl-modern .side .it-sub{color:rgba(255,255,255,.85)}
+.tpl-modern .main{padding:14mm 11mm 12mm 9mm}
+.tpl-modern .nm{font-size:2.3em;font-weight:800;line-height:1.08;color:#111;letter-spacing:-.01em}
+.tpl-modern .ttl{font-size:1.15em;color:var(--accent);font-weight:600;margin-top:1.5mm;text-transform:uppercase;letter-spacing:.08em}
+.tpl-modern .main .sec-h{text-transform:uppercase;font-size:1.02em;letter-spacing:.1em;display:flex;align-items:center;gap:3mm}
+.tpl-modern .main .sec-h:after{content:"";flex:1;height:1px;background:#d1d5db}
+.tpl-modern .main .sec:first-of-type{margin-top:6mm}
+
+/* --- Minimal (ATS friendly) --- */
+.tpl-minimal{padding:15mm 17mm}
+.tpl-minimal .nm{font-size:2.05em;font-weight:700;line-height:1.1}
+.tpl-minimal .ttl{font-size:1.1em;color:var(--accent);margin-top:1mm}
+.tpl-minimal .ct{margin-top:2mm;font-size:.95em;color:#333}
+.tpl-minimal .sec-h{text-transform:uppercase;font-size:1em;letter-spacing:.08em;border-bottom:1px solid #999;padding-bottom:.8mm}
+.tpl-minimal .kvg{display:grid;grid-template-columns:1fr 1fr;gap:.6mm 8mm}
+.tpl-minimal .it-sub{font-style:normal}
+
+/* --- Elegant --- */
+.tpl-elegant{padding:0}
+.tpl-elegant .band{background:var(--accent);color:#fff;padding:12mm 16mm 10mm;display:flex;gap:8mm;align-items:center}
+.tpl-elegant .band .photo{border:2.5px solid #fff;background:rgba(255,255,255,.2)}
+.tpl-elegant .band-txt{flex:1;min-width:0}
+.tpl-elegant .nm{font-size:2.25em;font-weight:700;line-height:1.1;letter-spacing:.01em}
+.tpl-elegant .ttl{font-size:1.1em;opacity:.92;margin-top:1mm;font-style:italic}
+.tpl-elegant .ct{display:flex;flex-wrap:wrap;gap:1mm 6mm;margin-top:3mm;font-size:.92em;opacity:.95}
+.tpl-elegant .ct i{margin-right:1.5mm;opacity:.85}
+.tpl-elegant .bd{padding:4mm 16mm 14mm}
+.tpl-elegant .sec-h{font-size:1.18em;font-weight:700;border-bottom:2px solid var(--accent);display:inline-block;padding-bottom:.6mm;margin-bottom:2.6mm}
+.tpl-elegant .it{grid-template-columns:30mm 1fr;grid-template-areas:"date main"}
+.tpl-elegant .it-date{text-align:left;color:var(--accent);font-weight:600;white-space:normal}
+.tpl-elegant .kvg{display:grid;grid-template-columns:1fr 1fr;gap:1mm 8mm}
+.tpl-elegant .kvg b{color:#555;font-weight:600}
+.tpl-elegant .chips-cv{display:flex;flex-wrap:wrap;gap:1.6mm}
+.tpl-elegant .chips-cv span{border:1px solid var(--accent);color:var(--accent);border-radius:20px;padding:.4mm 3mm;font-size:.93em}
+
+/* --- Cover letter --- */
+.tpl-letter{padding:20mm 22mm}
+.tpl-letter .lh{border-bottom:2px solid var(--accent);padding-bottom:3mm;margin-bottom:7mm}
+.tpl-letter .lh .nm{font-size:1.9em;font-weight:700;color:var(--accent)}
+.tpl-letter .lh .ct{font-size:.93em;color:#333;margin-top:1mm}
+.tpl-letter .blkp{margin-bottom:4mm;text-align:justify}
+.tpl-letter .to{margin-bottom:5mm}
+
+/* ============ PRINT ============ */
+@page{size:A4;margin:10mm 0}
+@page :first{margin-top:0}
+@media print{
+  body{background:#fff}
+  body>*:not(#printRoot){display:none!important}
+  #printRoot{display:block!important}
+  #printRoot .sheet{box-shadow:none;min-height:auto}
+  .pg-guide{display:none!important}
+  .blk,.it,tr{break-inside:avoid}
+  .sec-h{break-after:avoid}
+}
+#printRoot{display:none}
+#pdfStage{position:fixed;left:0;top:0;width:210mm;background:#fff;z-index:-1;pointer-events:none}
+</style>
 </head>
-<body>
-  <div class="container">
-    <!-- CV Builder Form (Initial View) -->
-    <div id="cvBuilder">
-      <div class="header">
-        <h1><i class="fas fa-file-alt"></i> Nursing CV Builder</h1>
-        <p>Fill in your details below to create your CV</p>
-      </div>
-      
-      <!-- Tab Navigation -->
-      <div class="tab-navigation">
-        <button class="tab-btn active">
-          <i class="fas fa-user"></i> Personal
-        </button>
-        <button class="tab-btn" onclick="showTab('education')">
-          <i class="fas fa-graduation-cap"></i> Education
-        </button>
-        <button class="tab-btn" onclick="showTab('experience')">
-          <i class="fas fa-briefcase"></i> Experience
-        </button>
-        <button class="tab-btn" onclick="showTab('skills')">
-          <i class="fas fa-tools"></i> Skills
-        </button>
-      </div>
-      
-      <!-- Personal Tab -->
-      <div id="personalTab" class="tab-content active">
-        <div class="form-group">
-          <label><i class="fas fa-user"></i> Full Name</label>
-          <input type="text" id="name" class="form-control" placeholder="Enter your full name">
-        </div>
-        
-        <div class="form-group">
-          <label><i class="fas fa-briefcase"></i> Designation / Profession</label>
-          <input type="text" id="designation" class="form-control" placeholder="e.g., Software Engineer, Nurse, Teacher">
-        </div>
-        
-        <div class="photo-upload-container" onclick="document.getElementById('photoInput').click()">
-          <h3><i class="fas fa-camera"></i> Profile Photo</h3>
-          <p>Click to upload your photo (Optional)</p>
-          <div class="photo-preview">
-            <i class="fas fa-user" style="font-size: 50px; color: #7f8c8d;"></i>
-            <img id="photoPreview" alt="Profile Photo Preview">
-          </div>
-          <p class="small">Recommended size: 120x150px</p>
-        </div>
-        <input type="file" id="photoInput" class="form-control" accept="image/*" style="display: none;">
-        
-        <div class="form-group">
-          <label><i class="fas fa-map-marker-alt"></i> Address</label>
-          <textarea id="address" class="form-control" rows="3" placeholder="Enter your complete address"></textarea>
-        </div>
-        
-        <div class="form-row">
-          <div class="form-group">
-            <label><i class="fas fa-phone"></i> Phone Number</label>
-            <input type="text" id="phone" class="form-control" placeholder="Enter phone number">
-          </div>
-          <div class="form-group">
-            <label><i class="fas fa-envelope"></i> Email Address</label>
-            <input type="email" id="email" class="form-control" placeholder="Enter email address">
-          </div>
-        </div>
-        
-        <div class="form-row">
-          <div class="form-group">
-            <label><i class="fas fa-birthday-cake"></i> Date of Birth</label>
-            <input type="text" id="dob" class="form-control" placeholder="DD/MM/YYYY">
-          </div>
-          <div class="form-group">
-            <label><i class="fas fa-globe"></i> Nationality</label>
-            <input type="text" id="nationality" class="form-control" placeholder="e.g., Indian">
-          </div>
-        </div>
-        
-        <div class="form-row">
-          <div class="form-group">
-            <label><i class="fas fa-venus-mars"></i> Gender</label>
-            <select id="gender" class="form-control">
-              <option value="">Select Gender</option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label><i class="fas fa-heart"></i> Marital Status</label>
-            <select id="maritalStatus" class="form-control">
-              <option value="">Select Status</option>
-              <option value="Single">Single</option>
-              <option value="Married">Married</option>
-              <option value="Unmarried">Unmarried</option>
-            </select>
-          </div>
-        </div>
-        
-        <div class="form-row">
-          <div class="form-group">
-            <label><i class="fas fa-users"></i> Caste</label>
-            <input type="text" id="caste" class="form-control" placeholder="Enter caste">
-          </div>
-          <div class="form-group">
-            <label><i class="fas fa-pray"></i> Religion</label>
-            <input type="text" id="religion" class="form-control" placeholder="Enter religion">
-          </div>
-        </div>
-        
-        <div class="form-group">
-          <label><i class="fas fa-language"></i> Languages Known</label>
-          <input type="text" id="languages" class="form-control" placeholder="e.g., English, Hindi, Bengali">
-        </div>
-        
-        <div class="form-group">
-          <label><i class="fas fa-paint-brush"></i> Hobbies</label>
-          <input type="text" id="hobbies" class="form-control" placeholder="e.g., Reading, Music, Sports">
-        </div>
-        <div class="button-group">
-  <button class="btn btn-primary" onclick="nextTab('personal')">
-    Next <i class="fas fa-arrow-right"></i>
-  </button>
-</div>
-      </div>
-      
-      <!-- Education Tab -->
-      <div id="educationTab" class="tab-content">
-        <div class="form-group">
-          <label><i class="fas fa-bullseye"></i> Career Objective</label>
-          <textarea id="careerObjective" class="form-control" rows="4" placeholder="Describe your career objective..."></textarea>
-        </div>
-        
-        <h3><i class="fas fa-graduation-cap"></i> Educational Qualifications</h3>
-        <div id="educationEntries">
-          <!-- Education entries will be added here -->
-        </div>
-        <button class="btn btn-secondary" onclick="addEducationEntry()">
-          <i class="fas fa-plus"></i> Add Education Entry
-        </button>
-        
-        <h3 style="margin-top: 30px;"><i class="fas fa-certificate"></i> Professional Qualifications</h3>
-        <div id="qualificationEntries">
-          <!-- Qualification entries will be added here -->
-        </div>
-        <button class="btn btn-secondary" onclick="addQualificationEntry()">
-          <i class="fas fa-plus"></i> Add Qualification Entry
-        </button>
-        <div class="button-group">
-  <button class="btn btn-secondary" onclick="prevTab('education')">
-    <i class="fas fa-arrow-left"></i> Previous
-  </button>
-  <button class="btn btn-primary" onclick="nextTab('education')">
-    Next <i class="fas fa-arrow-right"></i>
-  </button>
-</div>
-      </div>
-      
-      <!-- Experience Tab -->
-      <div id="experienceTab" class="tab-content">
-        <div class="form-group">
-          <label><i class="fas fa-briefcase"></i> Professional Experience</label>
-          <textarea id="professionalExperience" class="form-control" rows="6" placeholder="Describe your professional experience..."></textarea>
-        </div>
-        
-        <div class="form-group">
-          <label><i class="fas fa-file-signature"></i> Declaration</label>
-          <textarea id="declaration" class="form-control" rows="3" placeholder="Your declaration statement..."></textarea>
-        </div>
-        
-        <div class="form-row">
-          <div class="form-group">
-            <label>Declaration Place</label>
-            <input type="text" id="declarationPlace" class="form-control" placeholder="City name">
-          </div>
-          <div class="form-group">
-            <label>Declaration Date</label>
-            <input type="text" id="declarationDate" class="form-control" placeholder="DD/MM/YYYY">
-          </div>
-        </div>
-        <div class="button-group">
-  <button class="btn btn-secondary" onclick="prevTab('experience')">
-    <i class="fas fa-arrow-left"></i> Previous
-  </button>
-  <button class="btn btn-primary" onclick="nextTab('experience')">
-    Next <i class="fas fa-arrow-right"></i>
-  </button>
-</div>
-      </div>
-      
-      <!-- Skills Tab -->
-      <div id="skillsTab" class="tab-content">
-        <div class="form-group">
-          <label><i class="fas fa-tools"></i> Professional Skills</label>
-          <textarea id="professionalSkills" class="form-control" rows="4" placeholder="List your professional skills..."></textarea>
-        </div>
-        
-        <div class="form-group">
-          <label><i class="fas fa-laptop-code"></i> Technical Skills</label>
-          <textarea id="technicalSkills" class="form-control" rows="4" placeholder="List your technical skills..."></textarea>
-        </div>
-        <div class="button-group">
-  <button class="btn btn-secondary" onclick="prevTab('skills')">
-    <i class="fas fa-arrow-left"></i> Previous
-  </button>
-  <button class="btn btn-success" id="nextToPreviewBtn" onclick="generatePreview()" style="display: none;">
-    <i class="fas fa-eye"></i> Preview CV
-  </button>
-</div>
-      </div>
-      
-      <!-- Action Buttons -->
-      <div class="button-group">
-  <button class="btn btn-primary" id="nextBtn" onclick="nextTab('personal')" style="display: none;">
-    Next <i class="fas fa-arrow-right"></i>
-  </button>
-  <button class="btn btn-success" onclick="generatePreview()">
-    <i class="fas fa-eye"></i> Preview CV
-  </button>
-  <button class="btn btn-secondary" onclick="loadSampleData()">
-    <i class="fas fa-magic"></i> Load Sample
-  </button>
-  <button class="btn btn-warning" onclick="resetForm()">
-    <i class="fas fa-trash"></i> Reset Form
-  </button>
-</div></div>
-    
-    <!-- CV Preview Page -->
-    <div id="previewPage" class="preview-container">
-      <div class="preview-header">
-        <h1><i class="fas fa-file-alt"></i> CV Preview</h1>
-        <button class="btn btn-primary" onclick="goBackToBuilder()">
-          <i class="fas fa-arrow-left"></i> Back to Edit
-        </button>
-      </div>
-      
-      <!-- CV Preview Content -->
-      <div id="cvContent">
-        <!-- Page 1 -->
-        <div class="a4-container" id="page1">
-          <div class="header-section">
-            <div class="photo-container">
-              <div class="photo-placeholder">
-                <i class="fas fa-user" style="font-size: 40px; margin-bottom: 10px; display: block;"></i>
-                No photo
-              </div>
-              <img id="previewPhoto" alt="Profile Photo">
-            </div>
-            
-            <div class="name" id="previewName">YOUR NAME HERE</div>
-            <div class="designation" id="previewDesignation">Your Designation / Profession</div>
-            
-            <div class="address" id="previewAddress">
-              Address Line 1<br>
-              Address Line 2<br>
-              Address Line 3
-            </div>
-            
-            <div class="contact-info">
-              <div><i class="fas fa-phone"></i> <span id="previewPhone">Phone Number</span></div>
-              <div><i class="fas fa-envelope"></i> <span id="previewEmail">Email Address</span></div>
-            </div>
-          </div>
-          
-          <!-- Career Objective -->
-          <div class="section-title">Career Objective</div>
-          <div class="section-content" id="previewCareerObjective">
-            To obtain a responsible position that offers opportunities to enhance professional skills, deliver high-quality work, and contribute to the growth and values of the organization.
-          </div>
-          
-          <!-- Personal Details -->
-          <div class="section-title">Personal Details</div>
-          <div class="section-content">
-            <table>
-              <tr>
-                <td>Date of Birth</td>
-                <td id="previewDob">DD/MM/YYYY</td>
-              </tr>
-              <tr>
-                <td>Nationality</td>
-                <td id="previewNationality">Nationality</td>
-              </tr>
-              <tr>
-                <td>Gender</td>
-                <td id="previewGender">Gender</td>
-              </tr>
-              <tr>
-                <td>Marital Status</td>
-                <td id="previewMaritalStatus">Marital Status</td>
-              </tr>
-              <tr>
-                <td>Caste</td>
-                <td id="previewCaste">Caste</td>
-              </tr>
-              <tr>
-                <td>Religion</td>
-                <td id="previewReligion">Religion</td>
-              </tr>
-              <tr>
-                <td>Languages Known</td>
-                <td id="previewLanguages">Languages Known</td>
-              </tr>
-              <tr>
-                <td>Hobbies</td>
-                <td id="previewHobbies">Hobbies</td>
-              </tr>
-            </table>
-          </div>
-          
-          <!-- Educational Qualification -->
-          <div class="section-title">Educational Qualification</div>
-          <div class="section-content">
-            <table id="previewEducationTable">
-              <tr>
-                <td>Examination</td>
-                <td>Board/University</td>
-                <td>Year</td>
-                <td>Marks/Grade</td>
-              </tr>
-              <tr>
-                <td colspan="4" style="text-align: center; color: #999;">No education entries added</td>
-              </tr>
-            </table>
-          </div>
-        </div>
-        
-        <!-- Page 2 -->
-        <div class="a4-container" id="page2" style="margin-top: 30px;">
-          <!-- Professional Qualification -->
-          <div class="section-title">Professional Qualification</div>
-          <div class="section-content">
-            <table id="previewQualificationTable">
-              <tr>
-                <td>Year/Semester</td>
-                <td>Institution</td>
-                <td>Year</td>
-                <td>Marks (%)</td>
-              </tr>
-              <tr>
-                <td colspan="4" style="text-align: center; color: #999;">No qualification entries added</td>
-              </tr>
-            </table>
-          </div>
-          
-          <!-- Professional Experience -->
-          <div class="section-title">Professional Experience</div>
-          <div class="section-content" id="previewProfessionalExperience">
-            Your professional experience details will appear here.
-          </div>
-          
-          <!-- Skills -->
-          <div class="section-title">Skills</div>
-          <div class="section-content">
-            <table class="skills-table">
-              <tr>
-                <td>
-                  <strong>Professional Skills</strong><br>
-                  <div id="previewProfessionalSkills">
-                    List your professional skills here
-                  </div>
-                </td>
-                <td>
-                  <strong>Technical Skills</strong><br>
-                  <div id="previewTechnicalSkills">
-                    List your technical skills here
-                  </div>
-                </td>
-              </tr>
-            </table>
-          </div>
-          
-          <!-- Declaration -->
-          <div class="declaration">
-            <div class="declaration-title">Declaration</div>
-            <div id="previewDeclarationText">
-              I hereby declare that the above information is true and correct to the best of my knowledge and belief.
-            </div>
-            <br>
-            <div><strong>Place:</strong> <span id="previewDeclarationPlace">Your City</span></div>
-            <div><strong>Date:</strong> <span id="previewDeclarationDate">DD/MM/YYYY</span></div>
-            <div style="margin-top: 30px; text-align: right;">
-              <strong>Signature: </strong>________________________
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Preview Action Buttons -->
-      <div class="button-group" style="margin-top: 30px;">
-        <button class="btn btn-success" onclick="generatePDF()">
-          <i class="fas fa-file-pdf"></i> Download your CV
-        </button>
-        <button class="btn btn-primary" onclick="window.print()">
-          <i class="fas fa-print"></i> Print CV
-        </button>
-        <button class="btn btn-secondary" onclick="goBackToBuilder()">
-          <i class="fas fa-edit"></i> Edit CV
-        </button>
+<body data-mview="edit">
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark"><i class="fa-solid fa-staff-snake"></i></div>
+    <div>Nursing CV Maker<small>Professional CV &amp; cover letter builder</small></div>
+  </div>
+  <div class="top-actions">
+    <span class="save-state hide-sm" id="saveState"></span>
+    <div class="dd" id="moreDD">
+      <button class="btn" data-act="toggle-more"><i class="fa-solid fa-ellipsis"></i><span>More</span></button>
+      <div class="dd-menu">
+        <button data-act="sample"><i class="fa-solid fa-wand-magic-sparkles"></i>Load sample CV</button>
+        <button data-act="export"><i class="fa-solid fa-download"></i>Save backup (.json)</button>
+        <button data-act="import"><i class="fa-solid fa-upload"></i>Open backup (.json)</button>
+        <hr>
+        <button data-act="reset" style="color:var(--ui-danger)"><i class="fa-solid fa-rotate-left" style="color:var(--ui-danger)"></i>Start a new blank CV</button>
       </div>
     </div>
+    <button class="btn hide-sm" data-act="print"><i class="fa-solid fa-print"></i><span>Print</span></button>
+    <button class="btn btn-primary" data-act="pdf"><i class="fa-solid fa-file-pdf"></i><span>Download PDF</span></button>
   </div>
+</header>
 
-  <!-- Toast Notification -->
-  <div class="toast" id="toast">
-    <i class="fas fa-check-circle"></i>
-    <span id="toastMessage">Changes saved successfully!</span>
-  </div>
+<div class="layout">
+  <aside class="editor">
+    <nav class="ed-tabs">
+      <button class="ed-tab active" data-tab="content"><i class="fa-solid fa-pen"></i>Content</button>
+      <button class="ed-tab" data-tab="design"><i class="fa-solid fa-palette"></i>Design</button>
+      <button class="ed-tab" data-tab="sections"><i class="fa-solid fa-list-check"></i>Sections</button>
+      <button class="ed-tab" data-tab="letter"><i class="fa-solid fa-envelope-open-text"></i>Letter</button>
+    </nav>
+    <div class="ed-body" id="edBody">
+      <div class="ed-pane active" id="pane-content"></div>
+      <div class="ed-pane" id="pane-design"></div>
+      <div class="ed-pane" id="pane-sections"></div>
+      <div class="ed-pane" id="pane-letter"></div>
+    </div>
+  </aside>
 
-  <!-- PDF Libraries -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <main class="preview">
+    <div class="pv-bar">
+      <div class="seg" id="viewSeg">
+        <button data-view="cv" class="active">CV</button>
+        <button data-view="letter">Cover letter</button>
+      </div>
+      <span class="pv-info" id="pvInfo"></span>
+    </div>
+    <div class="pv-scroll" id="pvScroll">
+      <div class="pv-stage" id="pvStage"><div class="pv-scale" id="pvScale"></div></div>
+    </div>
+  </main>
+</div>
 
-  <script>
-    // Global variables
-    let educationCount = 0;
-    let qualificationCount = 0;
-    
-    // Tab Management
-    function showTab(tabName) {
-  activateTab(tabName);
-}
+<div class="mobile-switch">
+  <button data-mview="edit" class="active"><i class="fa-solid fa-pen"></i> Edit</button>
+  <button data-mview="preview"><i class="fa-solid fa-eye"></i> Preview</button>
+</div>
 
-    
-    // Photo Upload
-    document.getElementById('photoInput').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      
-      if (!file.type.match('image.*')) {
-        showToast('Please select an image file!', 'error');
-        return;
-      }
-      
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = document.getElementById('photoPreview');
-        img.src = e.target.result;
-        img.style.display = 'block';
-        img.parentElement.querySelector('i').style.display = 'none';
-        showToast('Photo uploaded successfully!', 'success');
-      };
-      reader.readAsDataURL(file);
-    });
-    
-    // Education Entry Management
-    function addEducationEntry() {
-      educationCount++;
-      const container = document.getElementById('educationEntries');
-      
-      const entryDiv = document.createElement('div');
-      entryDiv.className = 'entry-container';
-      
-      entryDiv.innerHTML = `
-        <div class="entry-header">
-          <h4>Education Entry #${educationCount}</h4>
-          <button class="btn btn-danger btn-small" onclick="removeEducationEntry(this)">
-            <i class="fas fa-trash"></i> Remove
-          </button>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Examination</label>
-            <input type="text" class="form-control edu-examination" placeholder="e.g., B.Tech, B.Sc, MBA">
-          </div>
-          <div class="form-group">
-            <label>Board/University</label>
-            <input type="text" class="form-control edu-board" placeholder="University name">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Year</label>
-            <input type="text" class="form-control edu-year" placeholder="Year of completion">
-          </div>
-          <div class="form-group">
-            <label>Marks/Grade</label>
-            <input type="text" class="form-control edu-marks" placeholder="e.g., 85%, CGPA: 8.5">
-          </div>
-        </div>
-      `;
-      
-      container.appendChild(entryDiv);
-      showToast('Education entry added!', 'success');
-    }
-    
-    function removeEducationEntry(button) {
-      const entryDiv = button.closest('.entry-container');
-      entryDiv.remove();
-      updateEducationNumbering();
-    }
-    
-    function updateEducationNumbering() {
-      const entries = document.querySelectorAll('.entry-container');
-      let eduCount = 0;
-      entries.forEach((entry) => {
-        const title = entry.querySelector('h4');
-        if (title && title.textContent.includes('Education')) {
-          eduCount++;
-          title.textContent = `Education Entry #${eduCount}`;
-        }
-      });
-      educationCount = eduCount;
-    }
-    
-    // Qualification Entry Management
-    function addQualificationEntry() {
-      qualificationCount++;
-      const container = document.getElementById('qualificationEntries');
-      
-      const entryDiv = document.createElement('div');
-      entryDiv.className = 'entry-container';
-      
-      entryDiv.innerHTML = `
-        <div class="entry-header">
-          <h4>Qualification Entry #${qualificationCount}</h4>
-          <button class="btn btn-danger btn-small" onclick="removeQualificationEntry(this)">
-            <i class="fas fa-trash"></i> Remove
-          </button>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Year/Semester</label>
-            <input type="text" class="form-control qual-year" placeholder="e.g., 1st Year, 1st Semester">
-          </div>
-          <div class="form-group">
-            <label>Institution</label>
-            <input type="text" class="form-control qual-institution" placeholder="Institution name">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Year</label>
-            <input type="text" class="form-control qual-year-value" placeholder="e.g., 2022">
-          </div>
-          <div class="form-group">
-            <label>Marks (%)</label>
-            <input type="text" class="form-control qual-marks" placeholder="e.g., 60%">
-          </div>
-        </div>
-      `;
-      
-      container.appendChild(entryDiv);
-      showToast('Qualification entry added!', 'success');
-    }
-    
-    function removeQualificationEntry(button) {
-      const entryDiv = button.closest('.entry-container');
-      entryDiv.remove();
-      updateQualificationNumbering();
-    }
-    
-    function updateQualificationNumbering() {
-      const entries = document.querySelectorAll('.entry-container');
-      let qualCount = 0;
-      entries.forEach((entry) => {
-        const title = entry.querySelector('h4');
-        if (title && title.textContent.includes('Qualification')) {
-          qualCount++;
-          title.textContent = `Qualification Entry #${qualCount}`;
-        }
-      });
-      qualificationCount = qualCount;
-    }
-    
-    // Generate CV Preview
-    function generatePreview() {
-      // Basic validation
-      if (!document.getElementById('name').value.trim()) {
-        showToast('Please enter your name first!', 'error');
-        document.getElementById('name').focus();
-        return;
-      }
-      
-      // Update preview with form data
-      updatePreview();
-      
-      // Switch to preview page
-      document.getElementById('cvBuilder').style.display = 'none';
-      document.getElementById('previewPage').style.display = 'block';
-      
-      // Scroll to top
-      window.scrollTo(0, 0);
-      
-      showToast('CV Preview generated successful!', 'success');
-    }
-    
-    // Update preview content
-    function updatePreview() {
-      // Personal Information
-      document.getElementById('previewName').textContent = document.getElementById('name').value || 'YOUR NAME HERE';
-      document.getElementById('previewDesignation').textContent = document.getElementById('designation').value || 'Your Designation';
-      
-      // Address with line breaks
-      const address = document.getElementById('address').value || 'Address not provided';
-      document.getElementById('previewAddress').innerHTML = address.replace(/\n/g, '<br>');
-      
-      document.getElementById('previewPhone').textContent = document.getElementById('phone').value || 'Not provided';
-      document.getElementById('previewEmail').textContent = document.getElementById('email').value || 'Not provided';
-      
-      // Personal Details
-      document.getElementById('previewDob').textContent = document.getElementById('dob').value || 'Not provided';
-      document.getElementById('previewNationality').textContent = document.getElementById('nationality').value || 'Not provided';
-      document.getElementById('previewGender').textContent = document.getElementById('gender').value || 'Not provided';
-      document.getElementById('previewMaritalStatus').textContent = document.getElementById('maritalStatus').value || 'Not provided';
-      document.getElementById('previewCaste').textContent = document.getElementById('caste').value || 'Not provided';
-      document.getElementById('previewReligion').textContent = document.getElementById('religion').value || 'Not provided';
-      document.getElementById('previewLanguages').textContent = document.getElementById('languages').value || 'Not provided';
-      document.getElementById('previewHobbies').textContent = document.getElementById('hobbies').value || 'Not provided';
-      
-      // Career Objective
-      const careerObjective = document.getElementById('careerObjective').value || 'No career objective provided.';
-      document.getElementById('previewCareerObjective').textContent = careerObjective;
-      
-      // Update Education Table
-      updatePreviewEducationTable();
-      
-      // Update Qualification Table
-      updatePreviewQualificationTable();
-      
-      // Professional Experience
-      const experienceText = document.getElementById('professionalExperience').value || 'No experience details provided.';
-      document.getElementById('previewProfessionalExperience').innerHTML = experienceText.replace(/\n/g, '<br>');
-      
-      // Skills
-      const proSkills = document.getElementById('professionalSkills').value || 'No professional skills listed.';
-      document.getElementById('previewProfessionalSkills').innerHTML = proSkills.replace(/\n/g, '<br>');
-      
-      const techSkills = document.getElementById('technicalSkills').value || 'No technical skills listed.';
-      document.getElementById('previewTechnicalSkills').innerHTML = techSkills.replace(/\n/g, '<br>');
-      
-      // Declaration
-      document.getElementById('previewDeclarationText').textContent = document.getElementById('declaration').value || 'I hereby declare that the above information is true and correct to the best of my knowledge and belief.';
-      document.getElementById('previewDeclarationPlace').textContent = document.getElementById('declarationPlace').value || 'Not specified';
-      document.getElementById('previewDeclarationDate').textContent = document.getElementById('declarationDate').value || 'Not specified';
-      
-      // Update photo in preview
-      const photoPreview = document.getElementById('photoPreview');
-      const previewPhoto = document.getElementById('previewPhoto');
-      
-      if (photoPreview.src) {
-        previewPhoto.src = photoPreview.src;
-        previewPhoto.style.display = 'block';
-        document.querySelector('.photo-placeholder').style.display = 'none';
-      } else {
-        previewPhoto.style.display = 'none';
-        document.querySelector('.photo-placeholder').style.display = 'block';
-      }
-    }
-    
-    function updatePreviewEducationTable() {
-      const tableBody = document.getElementById('previewEducationTable');
-      // Clear existing rows except header
-      while (tableBody.rows.length > 1) {
-        tableBody.deleteRow(1);
-      }
-      
-      const entries = document.querySelectorAll('.entry-container');
-      let hasEntries = false;
-      
-      entries.forEach(container => {
-        const examinationInput = container.querySelector('.edu-examination');
-        if (examinationInput) {
-          const examination = examinationInput.value;
-          const board = container.querySelector('.edu-board').value;
-          const year = container.querySelector('.edu-year').value;
-          const marks = container.querySelector('.edu-marks').value;
-          
-          if (examination || board || year || marks) {
-            hasEntries = true;
-            const newRow = tableBody.insertRow();
-            newRow.innerHTML = `
-              <td>${examination || '-'}</td>
-              <td>${board || '-'}</td>
-              <td>${year || '-'}</td>
-              <td>${marks || '-'}</td>
-            `;
-          }
-        }
-      });
-      
-      // If no entries, show placeholder
-      if (!hasEntries) {
-        const newRow = tableBody.insertRow();
-        newRow.innerHTML = `
-          <td colspan="4" style="text-align: center; color: #999;">
-            No education entries added yet
-          </td>
-        `;
-      }
-    }
-    
-    function updatePreviewQualificationTable() {
-      const tableBody = document.getElementById('previewQualificationTable');
-      // Clear existing rows except header
-      while (tableBody.rows.length > 1) {
-        tableBody.deleteRow(1);
-      }
-      
-      const entries = document.querySelectorAll('.entry-container');
-      let hasEntries = false;
-      
-      entries.forEach(container => {
-        const yearInput = container.querySelector('.qual-year');
-        if (yearInput) {
-          const yearSem = yearInput.value;
-          const institution = container.querySelector('.qual-institution').value;
-          const year = container.querySelector('.qual-year-value').value;
-          const marks = container.querySelector('.qual-marks').value;
-          
-          if (yearSem || institution || year || marks) {
-            hasEntries = true;
-            const newRow = tableBody.insertRow();
-            newRow.innerHTML = `
-              <td>${yearSem || '-'}</td>
-              <td>${institution || '-'}</td>
-              <td>${year || '-'}</td>
-              <td>${marks || '-'}</td>
-            `;
-          }
-        }
-      });
-      
-      // If no entries, show placeholder
-      if (!hasEntries) {
-        const newRow = tableBody.insertRow();
-        newRow.innerHTML = `
-          <td colspan="4" style="text-align: center; color: #999;">
-            No qualification entries added yet
-          </td>
-        `;
-      }
-    }
-    
-    // Go back to builder
-    function goBackToBuilder() {
-      document.getElementById('previewPage').style.display = 'none';
-      document.getElementById('cvBuilder').style.display = 'block';
-      window.scrollTo(0, 0);
-    }
-    
-    // Generate PDF
-    async function generatePDF() {
-  showToast('Generating PDF... Please wait', 'info');
+<div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMsg"></span></div>
+<div class="overlay" id="busy"><div class="spinner"><i class="fa-solid fa-spinner fa-spin"></i><span id="busyMsg">Creating PDF…</span></div></div>
+<input type="file" id="photoInput" accept="image/*" hidden>
+<input type="file" id="importInput" accept="application/json,.json" hidden>
+<div id="printRoot"></div>
 
-  document.body.classList.add('force-desktop');
-  const originalWidth = document.body.style.width;
-  document.body.style.width = '1200px';
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+'use strict';
 
-  const { jsPDF } = window.jspdf;
-  const pdf = new jsPDF('p', 'mm', 'a4');
-  const pageWidth = pdf.internal.pageSize.getWidth();
-  const pageHeight = pdf.internal.pageSize.getHeight();
-  const scaleValue = window.innerWidth < 768 ? 1.5 : 2;
+/* =========================================================
+   1. DATA MODEL
+   ========================================================= */
+const STORE_KEY = 'nursingcv.v2';
 
-  try {
-    const page1 = document.getElementById('page1');
-    const canvas1 = await html2canvas(page1, {
-      scale: scaleValue,
-      useCORS: true,
-      backgroundColor: '#ffffff'
-    });
-    pdf.addImage(canvas1.toDataURL('image/png'), 'PNG', 0, 0, pageWidth, pageHeight);
+const SECTION_DEFS = [
+  {id:'summary',        title:'Career Objective',              icon:'fa-bullseye'},
+  {id:'personalDetails',title:'Personal Details',              icon:'fa-id-card'},
+  {id:'registration',   title:'Nursing Registration',          icon:'fa-certificate'},
+  {id:'education',      title:'Educational Qualification',     icon:'fa-graduation-cap'},
+  {id:'qualification',  title:'Professional Qualification',    icon:'fa-user-graduate'},
+  {id:'experience',     title:'Work Experience',               icon:'fa-briefcase-medical'},
+  {id:'clinical',       title:'Clinical Postings',             icon:'fa-hospital'},
+  {id:'certifications', title:'Certifications & Trainings',    icon:'fa-award'},
+  {id:'skills',         title:'Skills',                        icon:'fa-stethoscope'},
+  {id:'achievements',   title:'Achievements & Activities',     icon:'fa-trophy'},
+  {id:'references',     title:'References',                    icon:'fa-user-check'},
+  {id:'custom',         title:'Additional Information',        icon:'fa-plus'},
+  {id:'declaration',    title:'Declaration',                   icon:'fa-file-signature'}
+];
+const DEF_BY_ID = Object.fromEntries(SECTION_DEFS.map(s=>[s.id,s]));
 
-    pdf.addPage();
-    const page2 = document.getElementById('page2');
-    const canvas2 = await html2canvas(page2, {
-      scale: scaleValue,
-      useCORS: true,
-      backgroundColor: '#ffffff'
-    });
-    pdf.addImage(canvas2.toDataURL('image/png'), 'PNG', 0, 0, pageWidth, pageHeight);
+/* Repeating list sections: fields = [key, label, placeholder, wide?] */
+const LISTS = {
+  registration:{label:'registration', titleKey:'council', fields:[
+    ['council','Nursing Council','e.g., West Bengal Nursing Council',1],
+    ['regNo','Registration No.','e.g., WBNC/RN/12345'],
+    ['validity','Year / Valid till','e.g., 2024 – 2029']]},
+  education:{label:'education', titleKey:'exam', fields:[
+    ['exam','Examination','e.g., Madhyamik, Higher Secondary'],
+    ['board','Board / University','e.g., W.B.B.S.E.'],
+    ['institute','School / College','Optional',1],
+    ['year','Year','e.g., 2018'],
+    ['score','Marks / Grade','e.g., 82%']]},
+  qualification:{label:'qualification', titleKey:'level', fields:[
+    ['level','Course / Year','e.g., B.Sc Nursing – 1st Year'],
+    ['institution','Institution','e.g., Govt. College of Nursing',1],
+    ['year','Year','e.g., 2021'],
+    ['score','Marks (%)','e.g., 72%']]},
+  experience:{label:'experience', titleKey:'role', fields:[
+    ['role','Position','e.g., Staff Nurse'],
+    ['org','Hospital / Organisation','e.g., District Hospital, Howrah'],
+    ['dept','Department / Ward','e.g., ICU, Medical Ward'],
+    ['location','Location','e.g., Kolkata'],
+    ['from','From','e.g., Jan 2024'],
+    ['to','To','e.g., Present'],
+    ['details','Responsibilities (one per line)','Monitored vital signs of 8–10 patients per shift\nAdministered medications as per physician orders',1,'ta']]},
+  clinical:{label:'clinical posting', titleKey:'area', fields:[
+    ['area','Department / Area','e.g., Medical-Surgical Ward'],
+    ['duration','Duration','e.g., 6 weeks'],
+    ['hospital','Hospital','e.g., Medical College Hospital, Kolkata',1]]},
+  certifications:{label:'certification', titleKey:'name', fields:[
+    ['name','Certificate / Training','e.g., Basic Life Support (BLS)',1],
+    ['issuer','Issued by','e.g., American Heart Association'],
+    ['year','Year','e.g., 2024']]},
+  references:{label:'reference', titleKey:'name', fields:[
+    ['name','Name','e.g., Mrs. A. Sen'],
+    ['designation','Designation','e.g., Nursing Superintendent'],
+    ['org','Organisation','e.g., District Hospital',1],
+    ['contact','Phone / Email','e.g., 98XXXXXXXX']]}
+};
 
-    pdf.save(
-      document.getElementById('previewName').textContent.replace(/\s+/g, '_') + '_CV.pdf'
-    );
-
-    showToast('PDF is downloading!', 'success');
-  } catch (e) {
-    console.error(e);
-    showToast('PDF download failed on mobile', 'error');
+const SUGGEST = {
+  profSkills:['Patient assessment','Vital signs monitoring','Medication administration','IV cannulation','Wound care & dressing','Catheterisation','Infection control','Patient & family education','BLS / CPR','Emergency response','Pre & post-operative care','Maternal & newborn care','Documentation & charting','Time management','Teamwork & collaboration','Effective communication','Empathetic care','Critical thinking'],
+  techSkills:['MS Word','MS Excel','MS PowerPoint','Electronic Medical Records (EMR)','Hospital Information System (HIS)','Internet & email','Typing (English)'],
+  clinical:['Medical-Surgical Ward','Intensive Care Unit (ICU)','Operation Theatre (OT)','Emergency / Casualty','Paediatrics','Obstetrics & Gynaecology','Labour Room','NICU','Psychiatry','Community Health (PHC/CHC)','Orthopaedics','Cardiology / CCU','Oncology','Dialysis Unit'],
+  certs:[['Basic Life Support (BLS)','American Heart Association'],['Advanced Cardiac Life Support (ACLS)','American Heart Association'],['Paediatric Advanced Life Support (PALS)','American Heart Association'],['Neonatal Resuscitation Programme (NRP)','IAP'],['Infection Prevention & Control','Hospital training'],['Biomedical Waste Management','State Health Dept.'],['IELTS / OET','']],
+  objectives:{
+    'Fresher':'A dedicated and compassionate nursing graduate seeking an opportunity as a Staff Nurse to apply my clinical knowledge and practical training in providing safe, evidence-based and patient-centred care, while continuously learning and contributing to the goals of the institution.',
+    'Experienced':'Registered Nurse with hands-on experience in acute patient care, seeking a challenging position in a reputed hospital where I can use my clinical skills, sound judgement and teamwork to deliver high-quality care and grow professionally.',
+    'Critical care':'Skilled critical-care nurse experienced in monitoring and managing critically ill patients, ventilator care and emergency response, seeking a position in an ICU/CCU team committed to excellence in patient outcomes.',
+    'Abroad / Gulf':'Registered Nurse with strong clinical foundation and international-standard practice, seeking a Staff Nurse position abroad to deliver safe, culturally sensitive and high-quality patient care while advancing my professional career.'
   }
+};
 
-  document.body.style.width = originalWidth;
-  document.body.classList.remove('force-desktop');
+const ACCENTS = ['#0f766e','#1e3a8a','#0369a1','#9f1239','#6d28d9','#15803d','#b45309','#334155','#111827'];
+const FONTS = {classic:'"Times New Roman",Times,serif', serif:'Lora,Georgia,serif', sans:'Inter,Arial,sans-serif'};
+const SIZES = {S:'9.75pt', M:'10.5pt', L:'11.25pt'};
+const TEMPLATES = [
+  {id:'classic', name:'Classic', desc:'Formal Indian style, tables'},
+  {id:'modern',  name:'Modern',  desc:'Coloured sidebar with photo'},
+  {id:'elegant', name:'Elegant', desc:'Header band, timeline dates'},
+  {id:'minimal', name:'Minimal (ATS)', desc:'Plain, best for online portals'}
+];
+
+function blankState(){
+  return {
+    v:2,
+    meta:{template:'classic', accent:'#0f766e', font:'classic', size:'M', shape:'rect', showPhoto:true, view:'cv'},
+    personal:{name:'',title:'',email:'',phone:'',address:'',dob:'',gender:'',marital:'',nationality:'Indian',religion:'',category:'',guardian:'',languages:'',hobbies:'',linkedin:'',photo:''},
+    summary:'',
+    registration:[], education:[], qualification:[], experience:[], clinical:[], certifications:[], references:[],
+    skills:{professional:[], technical:[]},
+    achievements:'',
+    custom:'',
+    declaration:{text:'I hereby declare that the information furnished above is true and correct to the best of my knowledge and belief.', place:'', date:''},
+    letter:{recipient:'The Nursing Superintendent', hospital:'', address:'', position:'Staff Nurse', date:'', body:''},
+    sections: SECTION_DEFS.map(s=>({id:s.id, title:s.title, visible:true}))
+  };
 }
 
-    
-    // Load sample data - CORRECTED VERSION
-    function loadSampleData() {
-      if (!confirm('This will replace all current data with sample CV. Continue?')) return;
-      
-      // Clear existing entries first
-      document.getElementById('educationEntries').innerHTML = '';
-      document.getElementById('qualificationEntries').innerHTML = '';
-      educationCount = 0;
-      qualificationCount = 0;
-      
-      // Personal Info
-      document.getElementById('name').value = 'PAYEL HALDER';
-      document.getElementById('designation').value = 'Bachelor of Science in Nursing (Intern)';
-      document.getElementById('address').value = 'C/O: Shiv Kumar Halder\nVill: Ramnarayanpur\nP.O.: Bijaynagar Bazar, P.S.: Mandir Bazar\nDist: South 24 Parganas, West Bengal - 743345';
-      document.getElementById('phone').value = '9062735XXX';
-      document.getElementById('email').value = 'payel.20012@gmail.com';
-      document.getElementById('dob').value = '03/11/2000';
-      document.getElementById('nationality').value = 'Indian';
-      document.getElementById('gender').value = 'Female';
-      document.getElementById('maritalStatus').value = 'Unmarried';
-      document.getElementById('caste').value = 'SC';
-      document.getElementById('religion').value = 'Hindu';
-      document.getElementById('languages').value = 'Bengali, English, Hindi';
-      document.getElementById('hobbies').value = 'Creativity, Drawing';
-      
-      // Career Objective
-      document.getElementById('careerObjective').value = 'To obtain a responsible position as a professional nurse that offers opportunities to enhance clinical competence, deliver high-quality patient care, and contribute to the growth and values of the institution.';
-      
-      // Add sample education entries
-      const educationData = [
-        { examination: 'Madhyamik', board: 'W.B.B.S.E', year: '2018', marks: '495' },
-        { examination: 'Higher Secondary', board: 'W.B.C.H.S.E', year: '2020', marks: '359' }
-      ];
-      
-      educationData.forEach(entry => {
-        addEducationEntry();
-        const entries = document.querySelectorAll('.entry-container');
-        const lastEntry = entries[entries.length - 1];
-        
-        // Find the education container (contains edu-examination class)
-        const eduExamInput = lastEntry.querySelector('.edu-examination');
-        if (eduExamInput) {
-          eduExamInput.value = entry.examination;
-          lastEntry.querySelector('.edu-board').value = entry.board;
-          lastEntry.querySelector('.edu-year').value = entry.year;
-          lastEntry.querySelector('.edu-marks').value = entry.marks;
-        }
-      });
-      
-      // Add sample qualification entries
-      const qualificationData = [
-        { yearSem: '1st Year', institution: 'WBNC Govt. College of Nursing, Howrah', yearVal: '2022', marks: '60%' },
-        { yearSem: '2nd Year', institution: 'WBNC Govt. College of Nursing, Howrah', yearVal: '2022', marks: '70%' },
-        { yearSem: '3rd Year', institution: 'WBNC Govt. College of Nursing, Howrah', yearVal: '2023', marks: '75%' },
-        { yearSem: '4th Year', institution: 'WBNC Govt. College of Nursing, Howrah', yearVal: '2023', marks: '70%' },
-        { yearSem: '5th Year', institution: 'WBNC Govt. College of Nursing, Howrah', yearVal: '2024', marks: '76%' },
-        { yearSem: '6th Year', institution: 'WBNC Govt. College of Nursing, Howrah', yearVal: '2024', marks: '64%' },
-        { yearSem: '7th Year', institution: 'WBNC Govt. College of Nursing, Howrah', yearVal: '2025', marks: '70%' }
-      ];
-      
-      qualificationData.forEach(entry => {
-        addQualificationEntry();
-        const entries = document.querySelectorAll('.entry-container');
-        const lastEntry = entries[entries.length - 1];
-        
-        // Find the qualification container (contains qual-year class)
-        const qualYearInput = lastEntry.querySelector('.qual-year');
-        if (qualYearInput) {
-          qualYearInput.value = entry.yearSem;
-          lastEntry.querySelector('.qual-institution').value = entry.institution;
-          lastEntry.querySelector('.qual-year-value').value = entry.yearVal;
-          lastEntry.querySelector('.qual-marks').value = entry.marks;
-        }
-      });
-      
-      // Professional Experience
-      document.getElementById('professionalExperience').value = 'Six months internship experience in Govt. College of Nursing, District Hospital Howrah.\n\n- Provided patient care under supervision\n- Assisted in medical procedures\n- Maintained patient records';
-      
-      // Skills
-      document.getElementById('professionalSkills').value = 'Effective communication\nTeamwork and collaboration\nAdaptability\nClinical decision making\nPatient advocacy\nEmpathetic care';
-      document.getElementById('technicalSkills').value = 'MS Word, Excel, PowerPoint\nBasic computer operations\nInternet and email proficiency\nElectronic medical records';
-      
-      // Declaration
-      document.getElementById('declaration').value = 'I hereby declare that the above information is true and correct to the best of my knowledge and belief.';
-      document.getElementById('declarationPlace').value = 'Kolkata';
-      document.getElementById('declarationDate').value = '01/01/2024';
-      
-      // Auto-update the preview if we're already in preview mode
-      if (document.getElementById('previewPage').style.display === 'block') {
-        updatePreview();
-      }
-      
-      showToast('Sample CV loaded successfully!', 'success');
-    }
-    
-    // Reset form
-    function resetForm() {
-      if (!confirm('This will clear all data. Continue?')) return;
-      
-      // Clear all form fields
-      document.querySelectorAll('.form-control').forEach(input => {
-        if (input.type !== 'file') {
-          input.value = '';
-        }
-      });
-      
-      // Clear select fields
-      document.getElementById('gender').selectedIndex = 0;
-      document.getElementById('maritalStatus').selectedIndex = 0;
-      
-      // Clear entry containers
-      document.getElementById('educationEntries').innerHTML = '';
-      document.getElementById('qualificationEntries').innerHTML = '';
-      educationCount = 0;
-      qualificationCount = 0;
-      
-      // Reset photo
-      const photoPreview = document.getElementById('photoPreview');
-      photoPreview.src = '';
-      photoPreview.style.display = 'none';
-      photoPreview.parentElement.querySelector('i').style.display = 'block';
-      
-      // Reset preview if it's visible
-      if (document.getElementById('previewPage').style.display === 'block') {
-        updatePreview();
-      }
-      
-      showToast('Form reset successfully!', 'success');
-    }
-    
-    // Toast notification
-    function showToast(message, type = 'success') {
-      const toast = document.getElementById('toast');
-      const toastMessage = document.getElementById('toastMessage');
-      
-      toastMessage.textContent = message;
-      toast.className = `toast ${type}`;
-      toast.classList.add('show');
-      
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 3000);
-    }
-    
-    // Initialize with one education entry
-    document.addEventListener('DOMContentLoaded', function() {
-  addEducationEntry();
-  addQualificationEntry();
-  // Hide the next button initially (will be shown when needed)
-  document.getElementById('nextBtn').style.display = 'none';
-  // Show only the first tab
-  showTab('personal');
-});
-    const tabs = ['personal', 'education', 'experience', 'skills'];
-
-function nextTab(current) {
-  const idx = tabs.indexOf(current);
-  if (idx < tabs.length - 1) {
-    activateTab(tabs[idx + 1]);
-  }
-}
-
-function prevTab(current) {
-  const idx = tabs.indexOf(current);
-  if (idx > 0) {
-    activateTab(tabs[idx - 1]);
-  }
-}
-
-function activateTab(tabName) {
-  // Hide all tabs
-  document.querySelectorAll('.tab-content').forEach(tab =>
-    tab.classList.remove('active')
-  );
-
-  // Remove active from buttons
-  document.querySelectorAll('.tab-btn').forEach(btn =>
-    btn.classList.remove('active')
-  );
-
-  // Show selected tab
-  document.getElementById(tabName + 'Tab').classList.add('active');
-
-  // Activate correct button
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    if (btn.textContent.toLowerCase().includes(tabName)) {
-      btn.classList.add('active');
-    }
+function sampleState(){
+  const s = blankState();
+  Object.assign(s.personal,{
+    name:'Riya Sharma', title:'B.Sc Nursing | Registered Nurse',
+    email:'riya.sharma@example.com', phone:'+91 90000 12345',
+    address:'12, Lake View Road, Salt Lake\nKolkata, West Bengal – 700091',
+    dob:'14/06/2001', gender:'Female', marital:'Unmarried', nationality:'Indian', religion:'Hindu', category:'General',
+    guardian:'Mr. Suresh Sharma', languages:'Bengali, Hindi, English', hobbies:'Reading, Yoga, Drawing'
   });
-
-  window.scrollTo(0, 0);
+  s.summary = SUGGEST.objectives['Fresher'];
+  s.registration = [{council:'West Bengal Nursing Council', regNo:'WBNC/RN/000000', validity:'2024 – 2029'}];
+  s.education = [
+    {exam:'Madhyamik (Class X)', board:'W.B.B.S.E.', institute:'Salt Lake School', year:'2017', score:'84%'},
+    {exam:'Higher Secondary (Class XII, Science)', board:'W.B.C.H.S.E.', institute:'Salt Lake School', year:'2019', score:'78%'}
+  ];
+  s.qualification = [
+    {level:'B.Sc Nursing – 1st Year', institution:'College of Nursing, Kolkata', year:'2020', score:'71%'},
+    {level:'B.Sc Nursing – 2nd Year', institution:'College of Nursing, Kolkata', year:'2021', score:'74%'},
+    {level:'B.Sc Nursing – 3rd Year', institution:'College of Nursing, Kolkata', year:'2022', score:'76%'},
+    {level:'B.Sc Nursing – 4th Year', institution:'College of Nursing, Kolkata', year:'2023', score:'79%'}
+  ];
+  s.experience = [{role:'Nursing Intern', org:'Medical College Hospital', dept:'Rotational internship', location:'Kolkata', from:'Aug 2023', to:'Jan 2024',
+    details:'Provided direct care to 6–8 patients per shift under supervision\nMonitored vital signs, intake-output and maintained nursing records\nAssisted in admissions, discharges and doctors’ rounds\nParticipated in health education sessions for patients and families'}];
+  s.clinical = [
+    {area:'Medical-Surgical Ward', hospital:'Medical College Hospital, Kolkata', duration:'8 weeks'},
+    {area:'Intensive Care Unit (ICU)', hospital:'Medical College Hospital, Kolkata', duration:'4 weeks'},
+    {area:'Obstetrics & Gynaecology', hospital:'District Hospital, Howrah', duration:'6 weeks'},
+    {area:'Community Health (PHC/CHC)', hospital:'Rural Health Centre, Barasat', duration:'4 weeks'}
+  ];
+  s.certifications = [{name:'Basic Life Support (BLS)', issuer:'American Heart Association', year:'2023'},{name:'Infection Prevention & Control', issuer:'Hospital training', year:'2023'}];
+  s.skills.professional = ['Patient assessment','Vital signs monitoring','Medication administration','IV cannulation','Wound care & dressing','Infection control','Patient & family education','BLS / CPR'];
+  s.skills.technical = ['MS Word','MS Excel','Electronic Medical Records (EMR)','Internet & email'];
+  s.achievements = 'Secured first position in college nursing quiz competition (2022)\nVolunteered in pulse polio and blood-donation camps\nActive member of the Student Nurses’ Association';
+  s.references = [{name:'Mrs. Anjali Roy', designation:'Principal', org:'College of Nursing, Kolkata', contact:'Available on request'}];
+  s.declaration.place = 'Kolkata'; s.declaration.date = todayStr();
+  s.letter.hospital = 'City Care Hospital'; s.letter.address = 'Kolkata, West Bengal';
+  s.sections.find(x=>x.id==='custom').visible = false;
+  return s;
 }
-  </script>
+
+/* =========================================================
+   2. UTILITIES
+   ========================================================= */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc = v => String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nl2br = v => esc(v).replace(/\n/g,'<br>');
+const has = v => String(v==null?'':v).trim()!=='';
+const lines = v => String(v||'').split('\n').map(x=>x.replace(/^\s*[-•*●▪]\s*/,'').trim()).filter(Boolean);
+const bullets = v => { const L=lines(v); return L.length ? '<ul>'+L.map(l=>`<li class="blk">${esc(l)}</li>`).join('')+'</ul>' : ''; };
+function todayStr(){ const d=new Date(); return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear(); }
+function longDate(){ return new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}); }
+function getPath(obj,path){ return path.split('.').reduce((o,k)=>o==null?undefined:o[k],obj); }
+function setPath(obj,path,val){ const ks=path.split('.'); let o=obj; for(let i=0;i<ks.length-1;i++){ o=o[ks[i]]; if(o==null) return; } o[ks[ks.length-1]]=val; }
+function deepMerge(base,inc){
+  if(Array.isArray(base)) return Array.isArray(inc)?inc:base;
+  if(base && typeof base==='object'){
+    const out={...base};
+    if(inc && typeof inc==='object' && !Array.isArray(inc)) for(const k of Object.keys(inc)) out[k]= k in base ? deepMerge(base[k],inc[k]) : inc[k];
+    return out;
+  }
+  return inc===undefined||inc===null ? base : inc;
+}
+function normalize(s){
+  const st = deepMerge(blankState(), s||{});
+  // keep only known sections, add any missing ones
+  const seen=new Set(); const out=[];
+  (st.sections||[]).forEach(x=>{ if(x && DEF_BY_ID[x.id] && !seen.has(x.id)){ seen.add(x.id); out.push({id:x.id,title:x.title||DEF_BY_ID[x.id].title,visible:x.visible!==false}); }});
+  SECTION_DEFS.forEach(d=>{ if(!seen.has(d.id)) out.push({id:d.id,title:d.title,visible:true}); });
+  st.sections=out;
+  for(const k of Object.keys(LISTS)) if(!Array.isArray(st[k])) st[k]=[];
+  ['professional','technical'].forEach(k=>{ if(!Array.isArray(st.skills[k])) st.skills[k]= lines(st.skills[k]); });
+  if(!TEMPLATES.some(t=>t.id===st.meta.template)) st.meta.template='classic';
+  return st;
+}
+function secTitle(id){ const s=state.sections.find(x=>x.id===id); return s?s.title:DEF_BY_ID[id].title; }
+function secVisible(id){ const s=state.sections.find(x=>x.id===id); return !s || s.visible; }
+
+let toastTimer;
+function toast(msg,type='success'){
+  const t=$('#toast'); $('#toastMsg').textContent=msg;
+  t.className='toast '+type+' show';
+  t.querySelector('i').className='fa-solid '+(type==='error'?'fa-circle-exclamation':type==='info'?'fa-circle-info':'fa-circle-check');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* =========================================================
+   3. STATE & PERSISTENCE
+   ========================================================= */
+let state;
+try { const raw=localStorage.getItem(STORE_KEY); state = raw ? normalize(JSON.parse(raw)) : null; } catch(e){ state=null; }
+const firstVisit = !state;
+if(!state) state = sampleState();
+
+let saveTimer;
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    try{
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      const d=new Date();
+      $('#saveState').innerHTML='<i class="fa-solid fa-circle-check"></i> Saved on this device '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    }catch(e){
+      $('#saveState').innerHTML='<span style="color:#dc2626">Not saved – storage full. Use More → Save backup.</span>';
+    }
+  },400);
+}
+let pvTimer;
+function schedulePreview(){ clearTimeout(pvTimer); pvTimer=setTimeout(()=>{ renderPreview(); renderMeter(); },120); }
+function changed(){ schedulePreview(); scheduleSave(); }
+
+/* =========================================================
+   4. CV RENDERING
+   ========================================================= */
+function personalRows(){
+  const p=state.personal;
+  return [['Date of Birth',p.dob],["Father's / Guardian's Name",p.guardian],['Gender',p.gender],['Marital Status',p.marital],['Nationality',p.nationality],['Religion',p.religion],['Category',p.category],['Languages Known',p.languages],['Hobbies',p.hobbies]].filter(r=>has(r[1]));
+}
+function contactItems(){
+  const p=state.personal, out=[];
+  if(has(p.phone)) out.push(['fa-phone',p.phone]);
+  if(has(p.email)) out.push(['fa-envelope',p.email]);
+  if(has(p.linkedin)) out.push(['fa-link',p.linkedin]);
+  return out;
+}
+function photoHTML(){
+  const p=state.personal;
+  if(!state.meta.showPhoto) return '';
+  return `<div class="photo">${p.photo?`<img src="${p.photo}" alt="">`:''}</div>`;
+}
+function wantsPhoto(){ return state.meta.showPhoto && (state.personal.photo || state.meta.template!=='minimal'); }
+function joinNonEmpty(arr,sep){ return arr.filter(has).map(esc).join(sep); }
+function item({title,sub,date,extra,body}){
+  if(!has(title)&&!has(sub)&&!has(date)&&!has(extra)&&!has(body)) return '';
+  return `<div class="it blk"><div class="it-main">${has(title)?`<div class="it-title">${esc(title)}</div>`:''}${has(sub)?`<div class="it-sub">${sub}</div>`:''}${has(extra)?`<div class="it-extra">${extra}</div>`:''}${body?`<div class="it-body">${body}</div>`:''}</div>${has(date)?`<div class="it-date">${esc(date)}</div>`:''}</div>`;
+}
+function filled(list,keys){ return (state[list]||[]).filter(r=>keys.some(k=>has(r[k]))); }
+function table(head,rows){
+  if(!rows.length) return '';
+  return `<table class="tb"><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="blk">${r.map(c=>`<td>${esc(c||'–')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+/* Section content renderers. Return '' when empty (section hidden). */
+function sectionBody(id, tpl, inSide){
+  const st=state;
+  switch(id){
+    case 'summary': return has(st.summary)?`<div class="para blk">${nl2br(st.summary)}</div>`:'';
+    case 'personalDetails':{
+      const R=personalRows(); if(!R.length) return '';
+      if(tpl==='classic') return `<table class="kv">${R.map(r=>`<tr class="blk"><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
+      if(inSide) return R.map(r=>`<div class="kv-s blk"><b>${esc(r[0])}</b>${esc(r[1])}</div>`).join('');
+      return `<div class="kvg">${R.map(r=>`<div class="blk"><b>${esc(r[0])}:</b> ${esc(r[1])}</div>`).join('')}</div>`;
+    }
+    case 'registration':{
+      const R=filled('registration',['council','regNo','validity']); if(!R.length) return '';
+      if(tpl==='classic') return table(['Nursing Council','Registration No.','Year / Validity'],R.map(r=>[r.council,r.regNo,r.validity]));
+      return R.map(r=>item({title:r.council, sub:has(r.regNo)?'Registration No.: '+esc(r.regNo):'', date:r.validity})).join('');
+    }
+    case 'education':{
+      const R=filled('education',['exam','board','institute','year','score']); if(!R.length) return '';
+      if(tpl==='classic'){
+        const inst=R.some(r=>has(r.institute));
+        return inst ? table(['Examination','Board / University','School / College','Year','Marks'],R.map(r=>[r.exam,r.board,r.institute,r.year,r.score]))
+                    : table(['Examination','Board / University','Year','Marks / Grade'],R.map(r=>[r.exam,r.board,r.year,r.score]));
+      }
+      return R.map(r=>item({title:r.exam, sub:joinNonEmpty([r.institute,r.board],', '), date:r.year, extra:has(r.score)?'Marks: '+esc(r.score):''})).join('');
+    }
+    case 'qualification':{
+      const R=filled('qualification',['level','institution','year','score']); if(!R.length) return '';
+      if(tpl==='classic') return table(['Course / Year','Institution','Year','Marks (%)'],R.map(r=>[r.level,r.institution,r.year,r.score]));
+      return R.map(r=>item({title:r.level, sub:esc(r.institution), date:r.year, extra:has(r.score)?'Marks: '+esc(r.score):''})).join('');
+    }
+    case 'experience':{
+      const R=filled('experience',['role','org','dept','details']); if(!R.length) return '';
+      return R.map(r=>item({title:r.role, sub:joinNonEmpty([r.dept,r.org,r.location],', '), date:[r.from,r.to].filter(has).join(' – '), body:bullets(r.details)})).join('');
+    }
+    case 'clinical':{
+      const R=filled('clinical',['area','hospital','duration']); if(!R.length) return '';
+      if(tpl==='classic') return table(['Department / Area','Hospital','Duration'],R.map(r=>[r.area,r.hospital,r.duration]));
+      return R.map(r=>item({title:r.area, sub:esc(r.hospital), date:r.duration})).join('');
+    }
+    case 'certifications':{
+      const R=filled('certifications',['name','issuer','year']); if(!R.length) return '';
+      if(tpl==='classic') return table(['Certificate / Training','Issued by','Year'],R.map(r=>[r.name,r.issuer,r.year]));
+      return R.map(r=>item({title:r.name, sub:esc(r.issuer), date:r.year})).join('');
+    }
+    case 'skills':{
+      const P=st.skills.professional, T=st.skills.technical; if(!P.length&&!T.length) return '';
+      const ul=a=>'<ul>'+a.map(x=>`<li class="blk">${esc(x)}</li>`).join('')+'</ul>';
+      if(tpl==='classic'){
+        if(P.length&&T.length) return `<div class="sk2 blk"><div><b>Professional Skills</b>${ul(P)}</div><div><b>Technical Skills</b>${ul(T)}</div></div>`;
+        return ul(P.length?P:T);
+      }
+      if(inSide) return (P.length?ul(P):'')+(T.length?`<div class="kv-s" style="margin-top:2mm"><b>Computer</b></div>${ul(T)}`:'');
+      if(tpl==='elegant'){
+        const ch=a=>`<div class="chips-cv blk">${a.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+        return (P.length?`<div class="blk" style="font-weight:600;margin-bottom:1.4mm">Professional</div>${ch(P)}`:'')+(T.length?`<div class="blk" style="font-weight:600;margin:2.4mm 0 1.4mm">Technical</div>${ch(T)}`:'');
+      }
+      return (P.length?`<div class="blk"><b>Professional:</b> ${P.map(esc).join(', ')}</div>`:'')+(T.length?`<div class="blk"><b>Technical:</b> ${T.map(esc).join(', ')}</div>`:'');
+    }
+    case 'achievements': return bullets(st.achievements);
+    case 'references':{
+      const R=filled('references',['name','designation','org','contact']); if(!R.length) return '';
+      return R.map(r=>item({title:r.name, sub:joinNonEmpty([r.designation,r.org],', '), extra:esc(r.contact)})).join('');
+    }
+    case 'custom': return lines(st.custom).length>1 ? bullets(st.custom) : (has(st.custom)?`<div class="para blk">${nl2br(st.custom)}</div>`:'');
+    case 'declaration':{
+      const d=st.declaration; if(!has(d.text)&&!has(d.place)&&!has(d.date)) return '';
+      return `<div class="blk"><div class="para">${nl2br(d.text)}</div><div class="decl-foot"><div>${has(d.place)?`<div><b>Place:</b> ${esc(d.place)}</div>`:''}${has(d.date)?`<div><b>Date:</b> ${esc(d.date)}</div>`:''}</div><div class="sign"><div class="line"></div>(${esc(st.personal.name||'Signature')})</div></div></div>`;
+    }
+  }
+  return '';
+}
+function sectionHTML(id,tpl,inSide){
+  if(!secVisible(id)) return '';
+  const body=sectionBody(id,tpl,inSide); if(!body) return '';
+  return `<section class="sec" data-sec="${id}"><h2 class="sec-h">${esc(secTitle(id))}</h2>${body}</section>`;
+}
+function orderedIds(exclude=[]){ return state.sections.map(s=>s.id).filter(id=>!exclude.includes(id)); }
+
+function renderCV(){
+  const p=state.personal, m=state.meta, tpl=m.template;
+  const name = has(p.name)?esc(p.name):'<span class="muted-ph">Your Name</span>';
+  const title = has(p.title)?`<div class="ttl">${esc(p.title)}</div>`:'';
+  const ci = contactItems();
+  let inner='';
+  if(tpl==='classic'){
+    const ph = wantsPhoto()?photoHTML():'';
+    inner = `<div class="hd blk ${ph?'':'nophoto'}"><div class="hd-txt"><div class="nm">${name}</div>${title}${has(p.address)?`<div class="adr">${nl2br(p.address)}</div>`:''}${ci.length?`<div class="ct">${ci.map(c=>`<span><i class="fa-solid ${c[0]}"></i> ${esc(c[1])}</span>`).join('')}</div>`:''}</div>${ph}</div>`
+          + orderedIds().map(id=>sectionHTML(id,tpl)).join('');
+  } else if(tpl==='modern'){
+    const sideIds=['personalDetails','skills'];
+    const contact = (ci.length||has(p.address)) ? `<section class="sec"><h2 class="sec-h">Contact</h2>${ci.map(c=>`<div class="ci blk"><i class="fa-solid ${c[0]}"></i><span>${esc(c[1])}</span></div>`).join('')}${has(p.address)?`<div class="ci blk"><i class="fa-solid fa-location-dot"></i><span>${nl2br(p.address)}</span></div>`:''}</section>`:'';
+    const side = (wantsPhoto()?photoHTML():'') + contact + state.sections.filter(s=>sideIds.includes(s.id)).map(s=>sectionHTML(s.id,tpl,true)).join('');
+    const main = `<div class="blk"><div class="nm">${name}</div>${title}</div>` + orderedIds(sideIds).map(id=>sectionHTML(id,tpl)).join('');
+    inner = `<div class="side">${side}</div><div class="main">${main}</div>`;
+  } else if(tpl==='elegant'){
+    const ph = wantsPhoto()?photoHTML():'';
+    const ctl = ci.map(c=>`<span><i class="fa-solid ${c[0]}"></i>${esc(c[1])}</span>`);
+    if(has(p.address)) ctl.push(`<span><i class="fa-solid fa-location-dot"></i>${esc(p.address.replace(/\n+/g,', '))}</span>`);
+    inner = `<div class="band blk"><div class="band-txt"><div class="nm">${name}</div>${title}${ctl.length?`<div class="ct">${ctl.join('')}</div>`:''}</div>${ph}</div><div class="bd">${orderedIds().map(id=>sectionHTML(id,tpl)).join('')}</div>`;
+  } else { // minimal
+    const ph = (state.meta.showPhoto && p.photo)?photoHTML():'';
+    const ct = [...ci.map(c=>esc(c[1])), has(p.address)?esc(p.address.replace(/\n+/g,', ')):''].filter(Boolean).join(' &nbsp;|&nbsp; ');
+    inner = `<div class="blk" style="display:flex;gap:6mm;justify-content:space-between"><div><div class="nm">${name}</div>${title}${ct?`<div class="ct">${ct}</div>`:''}</div>${ph}</div>` + orderedIds().map(id=>sectionHTML(id,tpl)).join('');
+  }
+  return `<div class="sheet tpl-${tpl}" data-shape="${esc(m.shape)}" style="--accent:${esc(m.accent)};--ff:${FONTS[m.font]||FONTS.classic};--fs:${SIZES[m.size]||SIZES.M}">${inner}</div>`;
+}
+
+function renderLetter(){
+  const p=state.personal, L=state.letter, m=state.meta;
+  const ci=[...contactItems().map(c=>esc(c[1])), has(p.address)?esc(p.address.replace(/\n+/g,', ')):''].filter(Boolean).join(' &nbsp;•&nbsp; ');
+  const body = has(L.body) ? L.body : generateLetterBody();
+  const paras = String(body).split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>`<div class="blkp blk">${nl2br(x)}</div>`).join('');
+  const to = [L.recipient,L.hospital,L.address].filter(has).map(esc).join('<br>');
+  return `<div class="sheet tpl-letter" style="--accent:${esc(m.accent)};--ff:${FONTS[m.font]||FONTS.classic};--fs:${SIZES[m.size]||SIZES.M}">
+    <div class="lh blk"><div class="nm">${has(p.name)?esc(p.name):'Your Name'}</div>${has(p.title)?`<div>${esc(p.title)}</div>`:''}${ci?`<div class="ct">${ci}</div>`:''}</div>
+    <div class="blk" style="margin-bottom:5mm">Date: ${esc(L.date||longDate())}</div>
+    ${to?`<div class="to blk">To,<br>${to}</div>`:''}
+    <div class="blk" style="margin-bottom:5mm"><b>Subject: Application for the post of ${esc(L.position||'Staff Nurse')}</b></div>
+    <div class="blk" style="margin-bottom:4mm">Respected Sir/Madam,</div>
+    ${paras}
+    <div class="blk" style="margin-top:7mm">Yours faithfully,<br><br><br>${esc(p.name||'')}<br>${has(p.phone)?esc(p.phone):''}</div>
+    ${filled('education',['exam']).length||filled('qualification',['level']).length?`<div class="blk" style="margin-top:8mm;font-size:.92em"><b>Enclosure:</b> Curriculum Vitae and copies of certificates</div>`:''}
+  </div>`;
+}
+
+function generateLetterBody(){
+  const p=state.personal, L=state.letter;
+  const pos=L.position||'Staff Nurse', hosp=L.hospital||'your esteemed hospital';
+  const qual = filled('qualification',['level','institution']);
+  const lastQ = qual[qual.length-1];
+  const course = lastQ && has(lastQ.level) ? lastQ.level.replace(/\s*[–-]\s*\d+(st|nd|rd|th)\s+(year|semester).*$/i,'') : (p.title||'nursing');
+  const inst = lastQ && has(lastQ.institution) ? ' from '+lastQ.institution : '';
+  const reg = filled('registration',['council','regNo'])[0];
+  const exp = filled('experience',['role','org'])[0];
+  const clin = filled('clinical',['area']).map(c=>c.area).slice(0,4);
+  const skills = state.skills.professional.slice(0,5);
+  const certs = filled('certifications',['name']).map(c=>c.name).slice(0,3);
+  const out=[];
+  out.push(`I am writing to apply for the post of ${pos} at ${hosp}. I have completed ${course}${inst}${reg?` and I am registered with the ${reg.council}${has(reg.regNo)?` (Registration No. ${reg.regNo})`:''}`:''}. I am confident that my training and commitment to patient care make me a suitable candidate for this position.`);
+  let p2='';
+  if(exp){ const cur=/present|current|till date|now/i.test(exp.to||''); p2 += `${cur?'I am currently working':'I have worked'} as ${exp.role||'a nurse'}${has(exp.org)?` at ${exp.org}`:''}${has(exp.dept)?` (${exp.dept})`:''}, where I ${cur?'am gaining':'gained'} practical experience in delivering safe and compassionate patient care. `; }
+  if(clin.length) p2 += `During my training I completed clinical postings in ${listJoin(clin)}. `;
+  if(skills.length) p2 += `My key strengths include ${listJoin(skills)}.`;
+  if(certs.length) p2 += ` I also hold certification in ${listJoin(certs)}.`;
+  if(p2.trim()) out.push(p2.trim());
+  out.push(`I am a hard-working, disciplined and empathetic professional who works well in a team and adapts quickly to new environments. I would welcome the opportunity to contribute to ${hosp} and to grow under the guidance of experienced professionals.`);
+  out.push(`I have enclosed my CV for your kind consideration. I would be grateful for an opportunity to attend an interview at your convenience. Thank you for your time and consideration.`);
+  return out.join('\n\n');
+}
+function listJoin(a){ return a.length<=1 ? (a[0]||'') : a.slice(0,-1).join(', ')+' and '+a[a.length-1]; }
+
+/* =========================================================
+   5. PREVIEW (scaled A4 with page guides)
+   ========================================================= */
+const MM = 96/25.4; // px per mm
+function renderPreview(){
+  const html = state.meta.view==='letter' ? renderLetter() : renderCV();
+  const scale = $('#pvScale');
+  scale.innerHTML = html;
+  const sheet = scale.firstElementChild;
+  // page guides
+  const pageH = 297*MM, h = sheet.scrollHeight;
+  const pages = Math.max(1, Math.ceil((h-2)/pageH));
+  for(let i=1;i<pages;i++){ const g=document.createElement('div'); g.className='pg-guide'; g.style.top=(i*pageH)+'px'; g.innerHTML=`<span>Page ${i+1}</span>`; sheet.appendChild(g); }
+  $('#pvInfo').textContent = `A4 • ${pages} page${pages>1?'s':''}`;
+  fitPreview();
+}
+function fitPreview(){
+  const scroll=$('#pvScroll'), stage=$('#pvStage'), scale=$('#pvScale'), sheet=scale.firstElementChild;
+  if(!sheet) return;
+  const avail = scroll.clientWidth - (window.innerWidth<900?20:40);
+  const w = 210*MM; const s = Math.min(1.15, Math.max(.3, avail/w));
+  scale.style.transform=`scale(${s})`;
+  stage.style.width=(w*s)+'px'; stage.style.height=(sheet.offsetHeight*s)+'px';
+}
+window.addEventListener('resize',fitPreview);
+if(window.ResizeObserver) new ResizeObserver(fitPreview).observe($('#pvScroll'));
+
+/* =========================================================
+   6. EDITOR UI
+   ========================================================= */
+const openAcc = new Set(['personal']);
+function fld(path,label,ph='',opt={}){
+  const v=getPath(state,path)??'';
+  const wide = opt.wide?' style="grid-column:1/-1"':'';
+  if(opt.ta) return `<label class="fld"${wide}><span>${esc(label)}</span><textarea data-path="${path}" placeholder="${esc(ph)}" rows="${opt.rows||4}">${esc(v)}</textarea></label>`;
+  if(opt.options) return `<label class="fld"${wide}><span>${esc(label)}</span><select data-path="${path}"><option value="">Select</option>${opt.options.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+  return `<label class="fld"${wide}><span>${esc(label)}</span><input type="${opt.type||'text'}" data-path="${path}" value="${esc(v)}" placeholder="${esc(ph)}"></label>`;
+}
+function acc(id,icon,title,body,count){
+  return `<details class="acc" data-acc="${id}" ${openAcc.has(id)?'open':''}><summary><span class="ic"><i class="fa-solid ${icon}"></i></span>${esc(title)}${count!=null?`<span class="cnt">${count}</span>`:''}<i class="fa-solid fa-chevron-down chev"></i></summary><div class="acc-body">${body}</div></details>`;
+}
+function listEditor(key, extraTop=''){
+  const def=LISTS[key], arr=state[key];
+  const cards = arr.map((r,i)=>`<div class="card"><div class="card-h"><b>${esc(r[def.titleKey]||('New '+def.label))}</b>
+      <button class="btn btn-sm btn-icon" title="Move up" data-act="li-up" data-list="${key}" data-i="${i}" ${i===0?'disabled':''}><i class="fa-solid fa-arrow-up"></i></button>
+      <button class="btn btn-sm btn-icon" title="Move down" data-act="li-down" data-list="${key}" data-i="${i}" ${i===arr.length-1?'disabled':''}><i class="fa-solid fa-arrow-down"></i></button>
+      <button class="btn btn-sm btn-icon" title="Duplicate" data-act="li-dup" data-list="${key}" data-i="${i}"><i class="fa-regular fa-copy"></i></button>
+      <button class="btn btn-sm btn-icon btn-danger" title="Remove" data-act="li-del" data-list="${key}" data-i="${i}"><i class="fa-solid fa-trash"></i></button></div>
+      <div class="grid2">${def.fields.map(f=>fld(`${key}.${i}.${f[0]}`,f[1],f[2],{wide:f[3],ta:f[4]==='ta',rows:5})).join('')}</div></div>`).join('');
+  return extraTop + (cards || `<div class="empty-note">Nothing added yet.</div>`) +
+    `<div class="add-row"><button class="btn btn-sm" data-act="li-add" data-list="${key}"><i class="fa-solid fa-plus"></i> Add ${esc(def.label)}</button></div>`;
+}
+function chipEditor(key, sugg){
+  const arr=state.skills[key];
+  return `<div class="chips">${arr.map((s,i)=>`<span class="chip">${esc(s)}<button data-act="chip-del" data-key="${key}" data-i="${i}" title="Remove"><i class="fa-solid fa-xmark"></i></button></span>`).join('')||'<span class="empty-note" style="padding:0">No skills yet.</span>'}</div>
+    <label class="fld"><input data-chip="${key}" placeholder="Type a skill and press Enter"></label>
+    <div class="sugg">${sugg.map(s=>`<button data-act="chip-add" data-key="${key}" data-val="${esc(s)}" class="${arr.includes(s)?'used':''}">+ ${esc(s)}</button>`).join('')}</div>`;
+}
+
+function renderContent(){
+  const P='personal.';
+  const ph=state.personal.photo;
+  const personal = `
+    <div class="photo-row">
+      <div class="photo-box" data-act="photo">${ph?`<img src="${ph}" alt="">`:'<i class="fa-solid fa-user"></i>'}</div>
+      <div class="photo-actions">
+        <button class="btn btn-sm" data-act="photo"><i class="fa-solid fa-camera"></i> ${ph?'Change':'Upload'} photo</button>
+        ${ph?'<button class="btn btn-sm btn-danger" data-act="photo-del"><i class="fa-solid fa-trash"></i> Remove</button>':''}
+        <span class="hint" style="margin:0">Passport-size photo, auto-cropped.</span>
+      </div>
+    </div>
+    ${fld(P+'name','Full Name','e.g., Riya Sharma')}
+    ${fld(P+'title','Designation / Headline','e.g., B.Sc Nursing | Registered Nurse')}
+    <div class="grid2">${fld(P+'phone','Phone','+91 …',{type:'tel'})}${fld(P+'email','Email','name@example.com',{type:'email'})}</div>
+    ${fld(P+'address','Address','House, Village/Street, P.O., P.S., District, State – PIN',{ta:true,rows:3})}
+    ${fld(P+'linkedin','LinkedIn / Website (optional)','')}
+    <div class="sub-h">Personal details</div>
+    <div class="grid2">
+      ${fld(P+'dob','Date of Birth','DD/MM/YYYY')}
+      ${fld(P+'guardian',"Father's / Guardian's Name",'')}
+      ${fld(P+'gender','Gender','',{options:['Female','Male','Other']})}
+      ${fld(P+'marital','Marital Status','',{options:['Unmarried','Married','Single','Divorced','Widowed']})}
+      ${fld(P+'nationality','Nationality','Indian')}
+      ${fld(P+'religion','Religion','Optional')}
+      ${fld(P+'category','Category','General / SC / ST / OBC (optional)')}
+      ${fld(P+'languages','Languages Known','Bengali, Hindi, English')}
+    </div>
+    ${fld(P+'hobbies','Hobbies','Reading, Music')}
+    <p class="hint">Leave any field blank to hide it from the CV.</p>`;
+
+  const objective = `${fld('summary','Career Objective / Profile','Write 2–3 lines about your goal…',{ta:true,rows:5})}
+    <div class="sub-h">Quick templates</div>
+    <div class="sugg">${Object.keys(SUGGEST.objectives).map(k=>`<button data-act="obj" data-key="${esc(k)}">${esc(k)}</button>`).join('')}</div>`;
+
+  const clinicalTop = `<div class="sub-h">Quick add</div><div class="sugg">${SUGGEST.clinical.map(a=>`<button data-act="clin-add" data-val="${esc(a)}" class="${state.clinical.some(c=>c.area===a)?'used':''}">+ ${esc(a)}</button>`).join('')}</div>`;
+  const certTop = `<div class="sub-h">Quick add</div><div class="sugg">${SUGGEST.certs.map((c,i)=>`<button data-act="cert-add" data-i="${i}" class="${state.certifications.some(x=>x.name===c[0])?'used':''}">+ ${esc(c[0])}</button>`).join('')}</div>`;
+
+  const skills = `<div class="sub-h">Professional / clinical skills</div>${chipEditor('professional',SUGGEST.profSkills)}
+    <div class="sub-h">Technical / computer skills</div>${chipEditor('technical',SUGGEST.techSkills)}`;
+
+  const decl = `${fld('declaration.text','Declaration text','',{ta:true,rows:3})}
+    <div class="grid2">${fld('declaration.place','Place','e.g., Kolkata')}<label class="fld"><span>Date</span><div style="display:flex;gap:6px"><input data-path="declaration.date" value="${esc(state.declaration.date)}" placeholder="DD/MM/YYYY" style="flex:1;min-width:0"><button class="btn btn-sm" data-act="today" title="Use today" style="height:38px">Today</button></div></label></div>`;
+
+  const n=k=>state[k].length||'';
+  $('#pane-content').innerHTML = `<div class="meter" id="meter"></div>` + [
+    acc('personal','fa-user','Personal information',personal),
+    acc('summary',DEF_BY_ID.summary.icon,secTitle('summary'),objective),
+    acc('registration',DEF_BY_ID.registration.icon,secTitle('registration'),listEditor('registration'),n('registration')),
+    acc('education',DEF_BY_ID.education.icon,secTitle('education'),listEditor('education'),n('education')),
+    acc('qualification',DEF_BY_ID.qualification.icon,secTitle('qualification'),listEditor('qualification','<p class="hint" style="margin:0 0 10px">Year-wise / semester-wise marks of GNM, B.Sc, P.B.B.Sc or M.Sc Nursing.</p>'),n('qualification')),
+    acc('experience',DEF_BY_ID.experience.icon,secTitle('experience'),listEditor('experience','<p class="hint" style="margin:0 0 10px">Include internship if you are a fresher. Write one responsibility per line – they become bullet points.</p>'),n('experience')),
+    acc('clinical',DEF_BY_ID.clinical.icon,secTitle('clinical'),listEditor('clinical',clinicalTop),n('clinical')),
+    acc('certifications',DEF_BY_ID.certifications.icon,secTitle('certifications'),listEditor('certifications',certTop),n('certifications')),
+    acc('skills',DEF_BY_ID.skills.icon,secTitle('skills'),skills,(state.skills.professional.length+state.skills.technical.length)||''),
+    acc('achievements',DEF_BY_ID.achievements.icon,secTitle('achievements'),fld('achievements','One achievement per line','Prize, award, camp, NSS, publication…',{ta:true,rows:5})),
+    acc('references',DEF_BY_ID.references.icon,secTitle('references'),listEditor('references'),n('references')),
+    acc('custom',DEF_BY_ID.custom.icon,secTitle('custom'),fld('custom','Any other information','e.g., Willing to relocate. Passport available.',{ta:true,rows:4})+'<p class="hint">Rename or turn this section on in the Sections tab.</p>'),
+    acc('declaration',DEF_BY_ID.declaration.icon,secTitle('declaration'),decl)
+  ].join('');
+  renderMeter();
+}
+
+function tplThumb(id){
+  const a='var(--ui-brand)';
+  const b=(x,y,w,h,c)=>`<i style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;${c?'background:'+c:''}"></i>`;
+  if(id==='classic') return b(25,8,50,7)+b(32,18,36,4)+b(8,27,84,1,'#475569')+b(80,6,13,18,'#94a3b8')+b(8,34,30,4,a)+b(8,41,84,14,'#e2e8f0')+b(8,60,30,4,a)+b(8,67,84,14,'#e2e8f0');
+  if(id==='modern') return b(0,0,34,100,a)+b(8,6,18,16,'#99f6e4')+b(6,28,22,3,'#ccfbf1')+b(6,34,20,3,'#ccfbf1')+b(42,8,45,8)+b(42,19,30,4,a)+b(42,30,50,3)+b(42,36,50,3)+b(42,46,50,3)+b(42,52,45,3);
+  if(id==='elegant') return b(0,0,100,26,a)+b(8,7,45,7,'#ccfbf1')+b(8,17,30,3,'#99f6e4')+b(80,5,12,17,'#99f6e4')+b(8,34,25,4,a)+b(8,42,14,3,a)+b(26,42,64,3)+b(8,50,14,3,a)+b(26,50,60,3)+b(8,62,25,4,a)+b(26,70,64,3);
+  return b(8,8,45,7)+b(8,18,28,3,a)+b(8,24,70,2)+b(8,32,84,1,'#94a3b8')+b(8,36,25,3)+b(8,42,84,2)+b(8,47,80,2)+b(8,56,84,1,'#94a3b8')+b(8,60,25,3)+b(8,66,84,2)+b(8,71,75,2);
+}
+function renderDesign(){
+  const m=state.meta;
+  $('#pane-design').innerHTML = `
+    <div class="label-h">Template</div>
+    <div class="tpl-grid">${TEMPLATES.map(t=>`<button class="tpl-card ${m.template===t.id?'active':''}" data-act="tpl" data-val="${t.id}"><div class="tpl-thumb">${tplThumb(t.id)}</div><b>${esc(t.name)}</b><small>${esc(t.desc)}</small></button>`).join('')}</div>
+    <div class="label-h">Accent colour</div>
+    <div class="swatches">${ACCENTS.map(c=>`<button class="sw ${m.accent===c?'active':''}" style="background:${c}" data-act="accent" data-val="${c}" title="${c}"></button>`).join('')}
+      <label class="sw sw-custom ${ACCENTS.includes(m.accent)?'':'active'}" title="Custom colour"><input type="color" data-color value="${esc(m.accent)}"></label></div>
+    <div class="label-h">Font</div>
+    <div class="seg">${[['classic','Times'],['serif','Lora'],['sans','Inter']].map(f=>`<button data-act="font" data-val="${f[0]}" class="${m.font===f[0]?'active':''}" style="font-family:${FONTS[f[0]]}">${f[1]}</button>`).join('')}</div>
+    <div class="label-h">Text size</div>
+    <div class="seg">${[['S','Compact'],['M','Normal'],['L','Large']].map(f=>`<button data-act="size" data-val="${f[0]}" class="${m.size===f[0]?'active':''}">${f[1]}</button>`).join('')}</div>
+    <div class="label-h">Photo</div>
+    <label class="chk"><span class="toggle"><input type="checkbox" data-act-change="showPhoto" ${m.showPhoto?'checked':''}><span></span></span> Show photo on CV</label>
+    <div class="seg">${[['rect','Passport'],['rounded','Rounded'],['circle','Circle']].map(f=>`<button data-act="shape" data-val="${f[0]}" class="${m.shape===f[0]?'active':''}">${f[1]}</button>`).join('')}</div>
+    <p class="hint">Tip: use <b>Minimal (ATS)</b> when uploading to online job portals; use <b>Classic</b> for government hospital applications.</p>`;
+}
+function renderSections(){
+  $('#pane-sections').innerHTML = `<p class="hint" style="margin:0 0 12px">Show/hide, rename and reorder sections. In the Modern template, Personal Details and Skills appear in the sidebar.</p>` +
+    state.sections.map((s,i)=>`<div class="sec-row ${s.visible?'':'off'}">
+      <label class="toggle" title="Show / hide"><input type="checkbox" data-sec-vis="${i}" ${s.visible?'checked':''}><span></span></label>
+      <input type="text" data-sec-title="${i}" value="${esc(s.title)}">
+      <button class="btn btn-sm btn-icon" data-act="sec-up" data-i="${i}" ${i===0?'disabled':''} title="Move up"><i class="fa-solid fa-arrow-up"></i></button>
+      <button class="btn btn-sm btn-icon" data-act="sec-down" data-i="${i}" ${i===state.sections.length-1?'disabled':''} title="Move down"><i class="fa-solid fa-arrow-down"></i></button>
+    </div>`).join('') +
+    `<div class="add-row" style="margin-top:12px"><button class="btn btn-sm" data-act="sec-reset"><i class="fa-solid fa-rotate"></i> Restore default order & names</button></div>`;
+}
+function renderLetterPane(){
+  const L='letter.';
+  $('#pane-letter').innerHTML = `
+    <p class="hint" style="margin:0 0 12px">A cover letter is written for you from your CV. Fill in the job details, then edit the text if you like.</p>
+    ${fld(L+'position','Post applied for','e.g., Staff Nurse')}
+    ${fld(L+'recipient','To (designation)','e.g., The Nursing Superintendent')}
+    ${fld(L+'hospital','Hospital / Organisation','e.g., City Care Hospital')}
+    ${fld(L+'address','Hospital address','City, State')}
+    ${fld(L+'date','Letter date','Leave blank for today')}
+    <label class="fld"><span>Letter body (blank line = new paragraph)</span><textarea data-path="letter.body" rows="14" placeholder="Leave empty to auto-generate from your CV">${esc(state.letter.body)}</textarea></label>
+    <div class="add-row"><button class="btn btn-sm" data-act="letter-gen"><i class="fa-solid fa-wand-magic-sparkles"></i> Write it for me from my CV</button>
+    <button class="btn btn-sm" data-act="letter-clear"><i class="fa-solid fa-eraser"></i> Clear (auto mode)</button></div>`;
+}
+
+function completeness(){
+  const p=state.personal, checks=[
+    [has(p.name),'Add your full name'],[has(p.phone),'Add a phone number'],[has(p.email),'Add an email address'],[has(p.address),'Add your address'],
+    [!!p.photo||!state.meta.showPhoto,'Upload a passport-size photo'],[has(state.summary)&&state.summary.length>60,'Write a career objective (2–3 lines)'],
+    [filled('education',['exam']).length>0,'Add Madhyamik / HS details'],[filled('qualification',['level']).length>0,'Add your nursing course marks'],
+    [filled('registration',['council','regNo']).length>0,'Add your nursing council registration'],[filled('experience',['role']).length+filled('clinical',['area']).length>0,'Add experience, internship or clinical postings'],
+    [state.skills.professional.length>=4,'Add at least 4 professional skills'],[filled('certifications',['name']).length>0,'Add a certification such as BLS'],
+    [has(state.declaration.place)&&has(state.declaration.date),'Fill declaration place & date']];
+  const ok=checks.filter(c=>c[0]).length;
+  return {pct:Math.round(ok/checks.length*100), tip:(checks.find(c=>!c[0])||[0,''])[1]};
+}
+function renderMeter(){
+  const el=$('#meter'); if(!el) return;
+  const c=completeness();
+  el.innerHTML=`<div class="meter-top"><span>CV strength</span><span>${c.pct}%</span></div><div class="meter-bar"><span style="width:${c.pct}%"></span></div><div class="meter-tip">${c.tip?'<i class="fa-solid fa-lightbulb"></i> Next: '+esc(c.tip):'<i class="fa-solid fa-star"></i> Excellent – your CV is complete!'}</div>`;
+}
+function renderAll(){ renderContent(); renderDesign(); renderSections(); renderLetterPane(); syncViewSeg(); renderPreview(); }
+function syncViewSeg(){ $$('#viewSeg button').forEach(b=>b.classList.toggle('active',b.dataset.view===state.meta.view)); }
+
+/* =========================================================
+   7. EVENTS
+   ========================================================= */
+const edBody=$('#edBody');
+edBody.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.path){
+    setPath(state,t.dataset.path,t.value);
+    // live-update card title
+    const m=t.dataset.path.match(/^(\w+)\.(\d+)\.(\w+)$/);
+    if(m && LISTS[m[1]] && LISTS[m[1]].titleKey===m[3]){ const b=t.closest('.card')?.querySelector('.card-h b'); if(b) b.textContent=t.value||('New '+LISTS[m[1]].label); }
+    changed();
+  } else if(t.dataset.secTitle!=null){
+    state.sections[+t.dataset.secTitle].title=t.value; changed();
+    const acc=$(`details[data-acc="${state.sections[+t.dataset.secTitle].id}"] summary`); if(acc){ /* updated on next content render */ }
+  } else if(t.dataset.color!=null){
+    state.meta.accent=t.value; changed();
+  }
+});
+edBody.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.tagName==='SELECT' && t.dataset.path){ setPath(state,t.dataset.path,t.value); changed(); }
+  if(t.dataset.secVis!=null){ state.sections[+t.dataset.secVis].visible=t.checked; renderSections(); changed(); }
+  if(t.dataset.actChange==='showPhoto'){ state.meta.showPhoto=t.checked; changed(); }
+  if(t.dataset.color!=null){ renderDesign(); }
+  if(t.dataset.secTitle!=null){ renderContent(); }
+});
+edBody.addEventListener('toggle',e=>{
+  const d=e.target; if(d.matches && d.matches('details.acc')){ d.open?openAcc.add(d.dataset.acc):openAcc.delete(d.dataset.acc); }
+},true);
+edBody.addEventListener('keydown',e=>{
+  const t=e.target;
+  if(t.dataset.chip && e.key==='Enter'){
+    e.preventDefault();
+    const vals=t.value.split(',').map(x=>x.trim()).filter(Boolean);
+    const arr=state.skills[t.dataset.chip];
+    vals.forEach(v=>{ if(!arr.some(x=>x.toLowerCase()===v.toLowerCase())) arr.push(v); });
+    const key=t.dataset.chip; renderContent(); changed();
+    const ni=$(`input[data-chip="${key}"]`); if(ni) ni.focus();
+  }
+});
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act],[data-tab],[data-view],[data-mview]');
+  if(!b){ $('#moreDD').classList.remove('open'); return; }
+  if(b.dataset.tab){ return switchTab(b.dataset.tab); }
+  if(b.dataset.view){ state.meta.view=b.dataset.view; syncViewSeg(); changed(); renderPreview(); return; }
+  if(b.dataset.mview && b.closest('.mobile-switch')){ document.body.dataset.mview=b.dataset.mview; $$('.mobile-switch button').forEach(x=>x.classList.toggle('active',x===b)); window.scrollTo(0,0); if(b.dataset.mview==='preview') renderPreview(); return; }
+  const act=b.dataset.act, i=+b.dataset.i, list=b.dataset.list;
+  if(act!=='toggle-more') $('#moreDD').classList.remove('open');
+  switch(act){
+    case 'toggle-more': $('#moreDD').classList.toggle('open'); break;
+    case 'li-add': { const o={}; LISTS[list].fields.forEach(f=>o[f[0]]=''); state[list].push(o); openAcc.add(list); renderContent(); changed();
+      const cards=$$(`details[data-acc="${list}"] .card`); const last=cards[cards.length-1]; if(last){ last.querySelector('input,textarea')?.focus(); } break; }
+    case 'li-del': if(!Object.values(state[list][i]).some(has) || confirm('Remove this entry?')){ state[list].splice(i,1); renderContent(); changed(); } break;
+    case 'li-dup': state[list].splice(i+1,0,{...state[list][i]}); renderContent(); changed(); break;
+    case 'li-up': if(i>0){ const a=state[list]; [a[i-1],a[i]]=[a[i],a[i-1]]; renderContent(); changed(); } break;
+    case 'li-down': { const a=state[list]; if(i<a.length-1){ [a[i+1],a[i]]=[a[i],a[i+1]]; renderContent(); changed(); } break; }
+    case 'chip-add': { const arr=state.skills[b.dataset.key]; if(!arr.includes(b.dataset.val)) arr.push(b.dataset.val); renderContent(); changed(); break; }
+    case 'chip-del': state.skills[b.dataset.key].splice(i,1); renderContent(); changed(); break;
+    case 'clin-add': state.clinical.push({area:b.dataset.val,hospital:'',duration:''}); renderContent(); changed(); break;
+    case 'cert-add': { const c=SUGGEST.certs[i]; state.certifications.push({name:c[0],issuer:c[1],year:''}); renderContent(); changed(); break; }
+    case 'obj': if(!has(state.summary)||confirm('Replace your current objective with this template?')){ state.summary=SUGGEST.objectives[b.dataset.key]; renderContent(); changed(); } break;
+    case 'today': state.declaration.date=todayStr(); renderContent(); changed(); break;
+    case 'photo': $('#photoInput').click(); break;
+    case 'photo-del': state.personal.photo=''; renderContent(); changed(); break;
+    case 'tpl': state.meta.template=b.dataset.val; state.meta.view='cv'; syncViewSeg(); renderDesign(); changed(); renderPreview(); break;
+    case 'accent': state.meta.accent=b.dataset.val; renderDesign(); changed(); break;
+    case 'font': state.meta.font=b.dataset.val; renderDesign(); changed(); break;
+    case 'size': state.meta.size=b.dataset.val; renderDesign(); changed(); break;
+    case 'shape': state.meta.shape=b.dataset.val; state.meta.showPhoto=true; renderDesign(); changed(); break;
+    case 'sec-up': if(i>0){ const a=state.sections; [a[i-1],a[i]]=[a[i],a[i-1]]; renderSections(); renderContent(); changed(); } break;
+    case 'sec-down': { const a=state.sections; if(i<a.length-1){ [a[i+1],a[i]]=[a[i],a[i+1]]; renderSections(); renderContent(); changed(); } break; }
+    case 'sec-reset': state.sections=SECTION_DEFS.map(s=>({id:s.id,title:s.title,visible:state.sections.find(x=>x.id===s.id)?.visible!==false})); renderSections(); renderContent(); changed(); break;
+    case 'letter-gen': if(!has(state.letter.body)||confirm('Replace your letter text with a freshly generated one?')){ state.letter.body=generateLetterBody(); renderLetterPane(); state.meta.view='letter'; syncViewSeg(); changed(); } break;
+    case 'letter-clear': state.letter.body=''; renderLetterPane(); changed(); break;
+    case 'sample': if(confirm('Load the sample CV? This replaces what you have typed (tip: save a backup first).')){ state=sampleState(); renderAll(); changed(); toast('Sample CV loaded'); } break;
+    case 'reset': if(confirm('Start a new blank CV? Everything you typed will be cleared.')){ const keep=state.meta; state=blankState(); state.meta={...state.meta,template:keep.template,accent:keep.accent,font:keep.font}; renderAll(); changed(); toast('New blank CV ready','info'); } break;
+    case 'export': exportJSON(); break;
+    case 'import': $('#importInput').click(); break;
+    case 'print': doPrint(); break;
+    case 'pdf': downloadPDF(); break;
+  }
+});
+
+function switchTab(tab){
+  $$('.ed-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
+  $$('.ed-pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+tab));
+  if(tab==='letter' && state.meta.view!=='letter'){ state.meta.view='letter'; syncViewSeg(); renderPreview(); }
+  else if(tab!=='letter' && state.meta.view==='letter'){ state.meta.view='cv'; syncViewSeg(); renderPreview(); }
+  $('#edBody').scrollTop=0;
+}
+
+/* Photo: crop to 4:5 and compress so it fits in local storage */
+$('#photoInput').addEventListener('change',e=>{
+  const f=e.target.files[0]; e.target.value='';
+  if(!f) return;
+  if(!/^image\//.test(f.type)) return toast('Please choose an image file','error');
+  const rd=new FileReader();
+  rd.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const W=360,H=450, r=W/H, ir=img.width/img.height;
+      let sw=img.width, sh=img.height, sx=0, sy=0;
+      if(ir>r){ sw=img.height*r; sx=(img.width-sw)/2; } else { sh=img.width/r; sy=Math.max(0,(img.height-sh)*0.25); }
+      const c=document.createElement('canvas'); c.width=W; c.height=H;
+      const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.drawImage(img,sx,sy,sw,sh,0,0,W,H);
+      state.personal.photo=c.toDataURL('image/jpeg',.86);
+      renderContent(); changed(); toast('Photo added');
+    };
+    img.onerror=()=>toast('Could not read that image','error');
+    img.src=rd.result;
+  };
+  rd.readAsDataURL(f);
+});
+
+/* Backup */
+function fileBase(){ return (state.personal.name||'My').trim().replace(/[^\w\s-]/g,'').replace(/\s+/g,'_')||'My'; }
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fileBase()+'_CV_backup.json'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000); toast('Backup saved – keep it to edit your CV later');
+}
+$('#importInput').addEventListener('change',e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{ try{ const d=JSON.parse(rd.result); if(!d||typeof d!=='object'||!d.personal) throw 0; state=normalize(d); renderAll(); changed(); toast('Backup opened'); }catch(err){ toast('That file is not a valid CV backup','error'); } };
+  rd.readAsText(f);
+});
+
+/* =========================================================
+   8. PRINT & PDF
+   ========================================================= */
+function currentHTML(){ return state.meta.view==='letter'?renderLetter():renderCV(); }
+function doPrint(){
+  $('#printRoot').innerHTML=currentHTML();
+  const imgs=$$('#printRoot img');
+  Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;}))).then(()=>{ setTimeout(()=>window.print(),60); });
+}
+window.addEventListener('afterprint',()=>{ $('#printRoot').innerHTML=''; });
+
+async function downloadPDF(){
+  if(!window.html2canvas || !window.jspdf){ toast('PDF tools did not load – use Print → Save as PDF','error'); return doPrint(); }
+  $('#busyMsg').textContent='Creating PDF…'; $('#busy').classList.add('show');
+  const stage=document.createElement('div'); stage.id='pdfStage'; stage.innerHTML=currentHTML(); document.body.appendChild(stage);
+  try{
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    await Promise.all($$('img',stage).map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;})));
+    const sheet=stage.firstElementChild;
+    sheet.style.boxShadow='none';
+    const sTop=sheet.getBoundingClientRect().top;
+    const cssW=sheet.offsetWidth, cssH=sheet.scrollHeight;
+    // possible page-break points = bottoms of blocks (never cut a line in half)
+    const breaks=[...new Set($$('.blk',sheet).map(el=>Math.round(el.getBoundingClientRect().bottom - sTop)))].sort((a,b)=>a-b);
+    const contentEnd = breaks.length ? breaks[breaks.length-1] : cssH;
+    const scale = Math.min(2.2, Math.max(1.5, (window.devicePixelRatio||1)*1.2));
+    const canvas = await html2canvas(sheet,{scale,useCORS:true,backgroundColor:'#ffffff',logging:false,scrollX:0,scrollY:0,windowWidth:Math.ceil(cssW)+40,windowHeight:Math.ceil(cssH)+40});
+    const { jsPDF } = window.jspdf;
+    const pdf=new jsPDF({orientation:'p',unit:'mm',format:'a4',compress:true});
+    const pxPerMm = cssW/210, pageHpx = 297*pxPerMm;
+    const M = 12; // top/bottom margin (mm) on continuation pages
+    const tpl = state.meta.view==='letter' ? 'letter' : state.meta.template;
+    let start=0, page=0;
+    while(start < contentEnd - 2){
+      const first = page===0;
+      const maxH = first ? pageHpx - M*pxPerMm : pageHpx - 2*M*pxPerMm;
+      let end;
+      if(start + maxH >= cssH || (first && cssH <= pageHpx)){ end = Math.min(cssH, start + (first?pageHpx:maxH)); if(first && cssH<=pageHpx) end=cssH; }
+      else{
+        const cands=breaks.filter(b=>b>start+maxH*0.35 && b<=start+maxH);
+        end = cands.length ? cands[cands.length-1] : start+maxH;
+      }
+      const sy=Math.round(start*scale), sh=Math.max(1,Math.round((end-start)*scale));
+      const slice=document.createElement('canvas'); slice.width=canvas.width; slice.height=sh;
+      const g=slice.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,slice.width,sh); g.drawImage(canvas,0,sy,canvas.width,sh,0,0,canvas.width,sh);
+      if(page>0) pdf.addPage();
+      const yOff = first?0:M;
+      if(tpl==='modern'){ // keep the coloured sidebar continuous across margins
+        pdf.setFillColor(state.meta.accent); pdf.rect(0,0,68,297,'F');
+      }
+      pdf.addImage(slice.toDataURL('image/jpeg',.93),'JPEG',0,yOff,210,(end-start)/pxPerMm,undefined,'FAST');
+      start=end; page++;
+      if(page>12) break;
+    }
+    pdf.save(fileBase()+(state.meta.view==='letter'?'_Cover_Letter.pdf':'_CV.pdf'));
+    toast('PDF downloaded');
+  }catch(err){
+    console.error(err); toast('PDF failed – opening Print instead (choose “Save as PDF”)','error'); doPrint();
+  }finally{
+    stage.remove(); $('#busy').classList.remove('show');
+  }
+}
+
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='p'){ e.preventDefault(); doPrint(); }
+  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='s'){ e.preventDefault(); scheduleSave(); toast('Saved on this device'); }
+});
+
+/* =========================================================
+   9. START
+   ========================================================= */
+renderAll();
+if(firstVisit){ setTimeout(()=>toast('A sample CV is loaded – edit it or start blank from More','info'),600); }
+else { $('#saveState').innerHTML='<i class="fa-solid fa-circle-check"></i> Restored your saved CV'; }
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>renderPreview());
+
+})();
+</script>
 </body>
 </html>
-
-
